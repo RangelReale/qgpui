@@ -1,0 +1,50 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "gran-turismo-4-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "online.portroyale.gt4hd",
+    "version": "v0.3.2-beta"
+  },
+  "packageName": "online.portroyale.gt4hd",
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/gt4-vr",
+      "asset": "^GT4-Online-VR-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "iso",
+      "kind": "file",
+      "label": "Gran Turismo 4 disc image (USA, v2.00)",
+      "help": "An .iso image of your own US Gran Turismo 4 disc, version 2.00. Other versions, and the Spec II ISO, do not work with this app.",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The app reads the ISO from /sdcard/GT4HD and asks for access to all files on the first start."
+    },
+    { "do": "push", "input": "iso", "map": [{ "to": "/sdcard/GT4HD/" }] },
+    {
+      "do": "tell",
+      "text": "Open GT4 Online VR from Library > Unknown Sources. If it asks for access to all files, allow it; the game then starts by itself. In a race, press both sticks to switch to the VR view. Online races need Wi-Fi."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "GT4 Spec II VR",
+      "url": "https://github.com/SgtBilko76/gt4-vr/releases/tag/v0.3.2-beta-specii",
+      "help": "A separate app for the Spec II 1.10 mod, which QGPUI does not install. Patch your own US Gran Turismo 4 Online Public Beta disc image with the Spec II 1.10 xDelta patch, install GT4-SpecII-VR-<version>.apk and copy the patched ISO to /sdcard/GT4SpecII/. It installs next to GT4 Online VR."
+    }
+  ],
+  "notes": "The payload has no install entry for this game, so it has no packageName or targetPath; checkedAgainst.packageName holds the real package (from the release notes and the repository README: online.portroyale.gt4hd for Online, online.portroyale.gt4vr for Spec II) and build-catalog will report drift against the payload's missing value until QuestPorts adds one. The repository publishes each app in its own release (tags v<version>-online and v<version>-specii); the asset pattern picks only the Online APK, so the Spec II release is skipped. Only the Online app (the payload's first campaign, /sdcard/GT4HD/) is modelled; Spec II is in otherWays, with a link to a fixed tag that will go stale. Since 0.3.2 the app asks for all files access itself; granting the appop over adb is not tested. No free-space figure: a GT4 ISO is a dual-layer DVD of several GB."
+}

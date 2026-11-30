@@ -1,0 +1,40 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "lunacid-vr",
+  "support": "manual",
+  "checkedAgainst": {
+    "packageName": "com.AkumaKira.LunacidVR",
+    "version": "v1.0",
+    "targetPath": "/sdcard/Android/obb/com.AkumaKira.LunacidVR/"
+  },
+  "apks": [
+    {
+      "source": "manual",
+      "page": "https://github.com/felipevc13/lunacid-vr",
+      "asset": "\\.apk$",
+      "help": "No APK is distributed. The port's setup script builds it on your PC from your own Steam copy of Lunacid with Unity, and installs it on the headset itself. Pick an APK here only if you built it with the by-hand guides."
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "tell",
+      "text": "On Windows, open PowerShell and paste: irm https://raw.githubusercontent.com/felipevc13/lunacid-vr/main/setup.ps1 | iex. On a Mac, open Terminal and paste: curl -fsSL https://raw.githubusercontent.com/felipevc13/lunacid-vr/main/setup.sh | bash. Answer its questions (Unity Hub sign-in, Steam user name) and, at the end, plug in the headset while wearing it and choose Allow USB debugging. It needs about 40 GB on the PC and a few hours the first time. If it stops, run the same line again. Keep the lunacid-work/keystore folder safe: later builds only update the game when they are signed with it."
+    },
+    {
+      "do": "tell",
+      "text": "When it says Done, open Lunacid VR from Library > Unknown Sources."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "Lunacid VR setup script",
+      "url": "https://github.com/felipevc13/lunacid-vr",
+      "help": "No APK is published. One command builds the game from your own Steam copy of Lunacid with Unity and installs the APK and its OBB on the headset. The README has the command for Windows and Mac. QGPUI only installs an APK you have already built."
+    }
+  ],
+  "notes": "Still built on the PC: on 2026-11-30 the repository had no releases and no tags. The setup (lunacid_vr.py) builds the APK and the OBB into <work>/builds/<date-time>/ and installs both itself; the OBB goes to /sdcard/Android/obb/com.AkumaKira.LunacidVR/, but its file name is not documented, so there is no input for it. Steam appid 1745510 (folder Lunacid). Each PC makes its own signing key, so an APK built on another PC will not update an installed one."
+}

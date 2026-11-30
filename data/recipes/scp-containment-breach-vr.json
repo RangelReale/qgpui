@@ -1,0 +1,26 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "scp-containment-breach-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "org.scpcb.questvr",
+    "version": "VR1"
+  },
+  "requirements": { "freeSpaceMB": 600 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "lauti8483/SCP-CONTAINMENT-BREACH-VR-STANDALONE-ANDROID",
+      "tag": "^VR",
+      "asset": "^scp-cb-quest3-vr-.*\\.apk$"
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "tell", "text": "Open SCP: Containment Breach VR from Library > Unknown Sources and play." }
+  ],
+  "notes": "The game files are bundled in the APK (about 244 MB). The repository also publishes a flat Android build under the ANDROID and ANDROID1 tags (scp-cb-android-touch-*.apk); the tag and asset patterns both keep to the VR releases (VR, VR1). The package name is the payload's; the repository holds only a README, so it was not checked against the APK."
+}

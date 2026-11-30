@@ -1,0 +1,62 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "jak-and-daxter-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "dev.jakquest.vr",
+    "version": "v0.1.9"
+  },
+  "requirements": { "freeSpaceMB": 12000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "moistman42069/JakAndDaxter-Quest-VR",
+      "asset": "^JakQuestVR-[\\d.]+\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "jak1",
+      "kind": "file",
+      "label": "Jak and Daxter: The Precursor Legacy disc image",
+      "required": false,
+      "group": "game",
+      "help": "An .iso image of your own PS2 disc, any region (US, PAL, Japanese or Korean).",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    },
+    {
+      "id": "jak2",
+      "kind": "file",
+      "label": "Jak II disc image",
+      "required": false,
+      "group": "game",
+      "help": "An .iso image of your own PS2 disc, any region (US, PAL, Japanese or Korean).",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    },
+    {
+      "id": "jak3",
+      "kind": "file",
+      "label": "Jak 3 disc image",
+      "required": false,
+      "group": "game",
+      "help": "An .iso image of your own PS2 disc, any region (US, PAL, Japanese or Korean).",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "jak1", "map": [{ "to": "/sdcard/Download/" }] },
+    { "do": "push", "input": "jak2", "map": [{ "to": "/sdcard/Download/" }] },
+    { "do": "push", "input": "jak3", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open Jak and Daxter VR from Library > Unknown Sources and add each game from its disc image in Download. The headset builds each game from your disc once: this takes a while and several GB of space, so keep the headset on charge. Then choose a game and play. Install updates over the old version and do not uninstall or clear the app's data: your games and saves go with it. After an update, press Prepare again on each game's page."
+    }
+  ],
+  "notes": "One app for the whole trilogy; each disc is optional, at least one is needed. The Download folder comes from the repository's docs/release-notes.md (Install on Quest); the launcher is assumed to find the images there. Free space is a guess: the README says about 3 GB for Jak 1 and up to about 10 GB for Jak II or 3 once built, plus the ISO. Releases also carry a -windows.zip (PC VR) and SHA256SUMS.txt; the asset pattern takes only the APK."
+}

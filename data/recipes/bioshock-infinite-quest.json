@@ -1,0 +1,48 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "bioshock-infinite-quest",
+  "support": "manual",
+  "checkedAgainst": {
+    "packageName": "com.bsiquest.game",
+    "version": "b142",
+    "targetPath": "/sdcard/Android/data/com.bsiquest.game/"
+  },
+  "requirements": {
+    "freeSpaceMB": 45000
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "egomortal/bsi-quest",
+      "tag": "^b\\d+$",
+      "asset": "^bsi-quest\\.apk$"
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk", "grantAll": true },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The app reads its settings, the Vulkan driver and sometimes the game from /sdcard/BSI. It cannot ask for this access itself; the port's installer grants it the same way."
+    },
+    {
+      "do": "tell",
+      "text": "The game data still has to come from your Steam copy of BioShock Infinite (GOG and Epic copies do not work). On a Windows PC, download BSI-Quest-Installer.zip from the port's release page, unzip it and double-click Install.bat with the headset connected by USB. Choose I to install, then VR or Flat and whether to include the DLC. It copies the Vulkan driver and settings to /sdcard/BSI and the game data (about 20 GB, 45 GB with the DLC) to the headset. Leave it running until it says Done."
+    },
+    {
+      "do": "tell",
+      "text": "Then open BioShock Infinite from Library > Unknown Sources. Switch-Mode.bat switches between VR and Flat later."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "BSI-Quest installer",
+      "url": "https://github.com/egomortal/bsi-quest/releases/latest",
+      "help": "Download BSI-Quest-Installer.zip. Its Install.bat checks your Steam BioShock Infinite, installs the app, copies the Vulkan driver and settings and copies the game data to the headset over USB. QGPUI only installs the app."
+    }
+  ],
+  "notes": "Releases now ship a ready APK (b142: bsi-quest.apk, vulkan.ad07xx.so and BSI-Quest-Installer.zip), so the game is no longer built on the PC, but the data copy stays with the port's installer for now. Install-BSIQuest.ps1 checks BioShockInfinite.exe by SHA-256 (c20a42529c4181b1d10eed416d9847a823f9453dd267ca478efb3a10014a0e77, Steam build, 18,368,840 bytes; a pc-install input has no hash check), pushes vulkan.ad07xx.so to /sdcard/BSI/turnip/, pushes install/config/** to /sdcard/BSI/ but keeps files already there (mods.txt and resolution.txt are personal, and Flat mode stores vr_stereo.txt as vr_stereo.txt.off), creates /sdcard/BSI/bsi.log if missing (the app only uses /sdcard/BSI when it exists), and pushes Binaries, Engine, XGame and the optional DLC folder from the Steam install (appid 8870, folder BioShock Infinite) to /sdcard/Android/data/com.bsiquest.game/files/game/. It starts the app once to test whether it can read that folder and falls back to /sdcard/BSI/BioShock Infinite/. To make this guided: a pc-install input for the game (detect Binaries/Win32/BioShockInfinite.exe), a pc-install input for the unzipped installer folder (detect vulkan.ad07xx.so and config/env.txt), the pushes, and a shell touch for bsi.log. The blockers are the keep-existing-settings rule on reinstall, the optional DLC folder (steps cannot be optional) and the read test. Experimental builds are pre-releases tagged build-NNN that attach only settings files; the tag pattern keeps to the stable channel. Quest 3 only."
+}

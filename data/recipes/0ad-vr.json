@@ -1,0 +1,55 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "0ad-vr",
+  "support": "guided",
+  "checkedAgainst": {
+    "packageName": "com.bilko.zeroadvr",
+    "version": "v0.1.0-beta",
+    "targetPath": "/sdcard/0AD/data/"
+  },
+  "requirements": { "freeSpaceMB": 2500 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/0AD-VR",
+      "prerelease": true,
+      "asset": "^0AD-VR-Quest-v.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "data",
+      "kind": "pc-install",
+      "free": true,
+      "label": "0 A.D. VR game data (unzipped)",
+      "help": "The free game data from the 0 A.D. VR release, unzipped on the PC. Pick the 0AD folder the zip contains.",
+      "preparedWith": {
+        "tool": "0 A.D. VR data zip",
+        "url": "https://github.com/SgtBilko76/0AD-VR/releases",
+        "help": "Download 0AD-VR-Quest-data-<version>.zip (about 1.9 GB) from the same release as the APK and unzip it. It holds a 0AD folder with data inside."
+      },
+      "root": "data",
+      "detect": ["config/default.cfg", "mods/public/public.zip", "mods/mod/mod.zip"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "data",
+      "map": [{ "to": "/sdcard/0AD/data/" }]
+    },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The game reads its data from /sdcard/0AD. The guide has the user allow All files access on the first launch."
+    },
+    {
+      "do": "tell",
+      "text": "Open 0 A.D. VR from Library > Unknown Sources. If it asks for All files access, allow it, then start the game again. Short freezes while computer players think are a known issue."
+    }
+  ],
+  "notes": "Quest 3 tested. v0.1.0-beta is the only release and a pre-release, hence prerelease: true. The release also holds 0AD-VR-Quest-data-v0.1.0-beta.zip (1.9 GB), which the asset pattern avoids. Listed over HTTP range requests on 2026-11-30, the zip holds 0AD/data/ with config/default.cfg, config/keys.txt, l10n/messages.json, l10n/.tx/config, mods/mod/mod.zip, mods/public/mod.json and mods/public/public.zip; the detect files come from that list. The input could be downloaded by QGPUI once it downloads free inputs (see the open question in install-recipes.md). Package name confirmed in the APK's manifest."
+}

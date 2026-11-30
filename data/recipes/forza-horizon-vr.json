@@ -1,0 +1,44 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "forza-horizon-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "studio.deimos.pinyonshift",
+    "version": "v0.4.5-beta",
+    "targetPath": "/sdcard/Download/"
+  },
+  "requirements": { "freeSpaceMB": 20000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/ForzaHorizon-VR",
+      "tag": "^quest-v",
+      "prerelease": true,
+      "asset": "^ForzaHorizon-VR-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "pc-install",
+      "label": "Forza Horizon (Xbox 360, US disc), extracted folder",
+      "help": "The game folder extracted from your own US Forza Horizon disc (serial MS-2505), the one that holds default.xex. An ISO does not work in this version: extract it first.",
+      "detect": ["default.xex"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "disc",
+      "map": [{ "to": "/sdcard/Download/ForzaHorizon/" }]
+    },
+    {
+      "do": "tell",
+      "text": "Open Forza Horizon VR from Library > Unknown Sources, choose the folder Download/ForzaHorizon and press Play. The first start builds the game on the headset: it takes 25 to 35 minutes and needs about 12 GB free. Each update rebuilds it once; saves are kept."
+    }
+  ],
+  "notes": "Quest 3 tested; Quest 2, 3S and Pro untested. All releases are pre-releases with tags quest-v<version>, hence the tag pattern and prerelease: true. The release also holds NOTES.md and SHA256SUMS. The payload's targetPath, /sdcard/Download/, is only the guide's example; QGPUI pushes into Download/ForzaHorizon so that the folder chosen in the app holds just the game. The guide does not say whether the app asks for All files access or uses a folder picker, so there is no grant step. The input has no store: the game is an Xbox 360 disc, and default.xex is the only file the guide names. The free space covers the extracted disc (up to about 7 GB) and the 12 GB the build needs. The serial MS-2505 comes from the upstream Pinyon Shift README. Package name confirmed in the APK's manifest."
+}

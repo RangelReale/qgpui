@@ -1,0 +1,53 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "crash-bandicoot-launcher",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "io.github.matteo842.crashlauncher.runtime",
+    "version": "v2.0.0-beta.1",
+    "targetPath": "/sdcard/Download/"
+  },
+  "requirements": { "freeSpaceMB": 1000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/CrashBandicoot-Launcher",
+      "prerelease": true,
+      "asset": "^CrashBandicoot-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "Crash Bandicoot disc image (NTSC-U, SCUS-94900)",
+      "help": "Your own US disc image of Crash Bandicoot (SCUS-94900), as a single .chd, or as a .cue with its matching .bin. Other regions do not work.",
+      "extensions": [".chd", ".cue", ".bin"],
+      "multiple": true
+    }
+  ],
+  "steps": [
+    {
+      "do": "tell",
+      "text": "If you have Crash Bandicoot Launcher 1.9.x or a test build on the headset, back up your memory card saves and uninstall it first: the signing key changed, so the new version cannot install over it."
+    },
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "disc",
+      "map": [{ "to": "/sdcard/Download/" }]
+    },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The launcher reads the disc from Download. The guide has the user allow All files access on the first launch."
+    },
+    {
+      "do": "tell",
+      "text": "Open Crash Bandicoot Launcher from Library > Unknown Sources. If it asks for All files access, allow it. Select your disc in Download and press Start Game. The first start prepares the game on the headset, which takes about half a minute."
+    }
+  ],
+  "notes": "Quest 3 tested. The SgtBilko76 repository is a fork of Matteo842/CrashBandicoot-Launcher, whose README links to the Quest build; v2.0.0-beta.1 is its only release and a pre-release, hence prerelease: true. The APK name has no Quest marker (CrashBandicoot-2.0.0-beta.1.apk); the upstream repository's releases also carry Windows and Linux builds, so if this repository starts publishing those, check that the asset pattern still picks the APK only. The payload's targetPath, /sdcard/Download/, is only the guide's example. The guide does not say where the 1.9.x saves live, so the first tell step cannot name a folder. Package name confirmed in the APK's manifest."
+}

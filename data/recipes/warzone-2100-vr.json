@@ -1,0 +1,29 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "warzone-2100-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "net.wz2100.warzone2100.quest",
+    "version": "v0.1.1-beta"
+  },
+  "requirements": { "freeSpaceMB": 2000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/Warzone2100-VR",
+      "prerelease": true,
+      "asset": "^Warzone2100-VR-Quest-.*\\.apk$"
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "tell",
+      "text": "Open Warzone 2100 VR from Library > Unknown Sources. The first start unpacks about 700 MB of game data and takes about a minute. If the table or panel is not in front of you, hold both stick clicks for a second."
+    }
+  ],
+  "notes": "Quest 3 tested. v0.1.1-beta is the only release and a pre-release, hence prerelease: true. The APK is about 960 MB and holds the whole free game with its campaign videos; 2 GB covers the APK and the unpacked data. Package name confirmed in the APK's manifest."
+}
