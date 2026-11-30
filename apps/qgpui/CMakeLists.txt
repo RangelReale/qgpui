@@ -1,5 +1,18 @@
 # qgpui: the main application. Shows the QuestPorts games from the catalog that
 # tools/questports-payload builds (build-catalog).
+
+# The update check (decision 0030): shared::update_check from personal-ai-shared, which reads the
+# update.json each release attaches. Only that module is built. To try a local checkout of it,
+# configure with -DFETCHCONTENT_SOURCE_DIR_PERSONAL_AI_SHARED=<its folder>.
+include(FetchContent)
+set(PAS_BUILD_UPDATE_CHECK ON)
+FetchContent_Declare(personal_ai_shared
+    GIT_REPOSITORY https://github.com/RangelReale/personal-ai-shared.git
+    GIT_TAG v0.2.0
+    GIT_SHALLOW TRUE
+    SOURCE_SUBDIR cpp)
+FetchContent_MakeAvailable(personal_ai_shared)
+
 qt_add_executable(qgpui WIN32 MACOSX_BUNDLE
     main.cpp
     MainWindow.h MainWindow.cpp
@@ -14,6 +27,7 @@ qt_add_executable(qgpui WIN32 MACOSX_BUNDLE
     GameFlags.h GameFlags.cpp
     SettingsDialog.h SettingsDialog.cpp
     SingleInstance.h SingleInstance.cpp
+    UpdateNotifier.h UpdateNotifier.cpp
 )
 if(WIN32)
     target_sources(qgpui PRIVATE qgpui.rc)
@@ -86,7 +100,8 @@ else()
     )
 endif()
 
-target_link_libraries(qgpui PRIVATE qgpui::questports qgpui::gamestores qgpui::installer qgpui::qadb Qt6::Widgets Qt6::Network)
+target_link_libraries(qgpui PRIVATE qgpui::questports qgpui::gamestores qgpui::installer qgpui::qadb Qt6::Widgets Qt6::Network
+    shared::update_check)
 target_compile_definitions(qgpui PRIVATE QT_NO_CAST_FROM_ASCII QT_NO_CAST_TO_ASCII
     QGPUI_VERSION="${PROJECT_VERSION}")
 

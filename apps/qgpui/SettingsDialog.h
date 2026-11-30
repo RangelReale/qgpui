@@ -24,4 +24,5 @@ private:
 
     QLineEdit* m_filesFolder;
     QCheckBox* m_keepAwake;
+    QCheckBox* m_checkForUpdates;
 };

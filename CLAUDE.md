@@ -108,7 +108,11 @@ copy `local/questports-payload.json` and run `task catalog`, or run `task payloa
   (final tell steps do not wait; their text goes in the result banner, decision 0024), then records the install with
   `HeadsetRecordSync` and shows the result in a coloured banner. Uninstall, shown when the game is
   on the headset, asks first, runs `pm uninstall` and removes the record (decision 0026). Details shows two tabs: the port's `installation_guide` (Markdown, drawn by `GuideView` in the site's colours, with a workaround for Qt's importer putting a code block inside a list item) above its `troubleshooting_notes`, as on the port's page, and `planInstall`'s commands. File > Settings (`SettingsDialog`)
-  holds the preferences: the files folder and keeping the headset awake during installs. The icons in `apps/qgpui/icons/` are temporary;
+  holds the preferences: the files folder, keeping the headset awake during installs and the daily
+  update check. `UpdateNotifier` tells the user about a new QGPUI (decision 0030), through
+  `shared::update_check` from personal-ai-shared (FetchContent, `apps/qgpui/CMakeLists.txt`) and the
+  `update.json` that `release.yml` attaches; File > Check for Updates checks at once, and
+  `QGPUI_UPDATE_URL` points it at a test manifest. The icons in `apps/qgpui/icons/` are temporary;
   `make-icon.ps1` draws them (Windows PowerShell). On macOS the app uses `icons/macos/` instead, 16 to 1024 pixels on Apple's icon grid, which `icons/macos/make-icons.sh` renders from `qgpui.svg` with `rsvg-convert`. `qgpui.rc` gives the .exe its icon. `SingleInstance`
   keeps one QGPUI per user: a second start brings the first to the front and quits (decision 0012).
   The app reads only the catalog it shipped with, next to `qgpui.exe` or in the bundle's

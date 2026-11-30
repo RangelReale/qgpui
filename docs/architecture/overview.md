@@ -47,6 +47,8 @@ The game dialog shows Uninstall when the game is on the current headset ([decisi
 
 Each time the app reads the current headset, it checks the games on it for updates ([decision 0011](../decisions/0011-checking-for-updates.md)). `installer::ReleaseLookup` finds the newest release of each game's first APK, asking GitHub once per repository, and `installer::updateStatus` compares it with the package on the headset and its install record ([decision 0006](../decisions/0006-update-detection.md)). A game with an update is marked on its cover, and its game dialog offers Update instead of Install. An update is an ordinary install of the newer release.
 
+QGPUI also checks for a new version of itself ([decision 0030](../decisions/0030-checking-for-a-new-version.md)). `UpdateNotifier` uses `shared::update_check` from personal-ai-shared to read the `update.json` that each release attaches. It checks at most once a day while the setting is on, and at once from File > Check for Updates. When there is a newer version, it shows a notice with the download for this platform.
+
 ## Without a headset
 
 The catalog, the recipes and the PC-side checks work with no Quest connected, and with no adb. Every device query fails as an ordinary reply. See [decision 0005](../decisions/0005-works-without-a-headset.md).

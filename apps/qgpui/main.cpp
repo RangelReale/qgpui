@@ -1,6 +1,7 @@
 #include "HeadsetConnection.h"
 #include "MainWindow.h"
 #include "SingleInstance.h"
+#include "UpdateNotifier.h"
 
 #include "installer/KeepAwake.h"
 
@@ -80,6 +81,11 @@ int main(int argc, char* argv[])
     window.loadCatalog(catalogPath());
     window.resize(1400, 900);
     window.show();
+
+    // New releases: at most once a day while the setting is on, and from File > Check for Updates.
+    UpdateNotifier updates(&window);
+    QObject::connect(&window, &MainWindow::checkForUpdatesRequested, &updates, &UpdateNotifier::checkNow);
+    updates.start();
 
     // A second start brings this window to the front.
     QObject::connect(&instance, &SingleInstance::activated, &window, [&window] {

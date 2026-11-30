@@ -32,6 +32,11 @@ in `C:\Qt\6.10.3\msvc2022_64`); without it, CMake looks in `.qt/` in the reposit
 `uvx`, into `QT_ROOT` or `.qt/`, and do nothing when it is already there; `task setup` runs the
 one for the current OS. The Qt version is pinned in both scripts and in `CMakePresets.json`.
 
+The first configure fetches the update-check module of
+[personal-ai-shared](https://github.com/RangelReale/personal-ai-shared) from GitHub (decision 0030).
+To use a local checkout of it, add `-DFETCHCONTENT_SOURCE_DIR_PERSONAL_AI_SHARED=<its folder>`.
+Set `QGPUI_UPDATE_URL` to a manifest URL or file to try the update notice.
+
 ```bash
 cmake --preset windows
 cmake --build --preset windows-debug

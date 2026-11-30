@@ -300,3 +300,34 @@ jobs:
               --notes-file dist/release-notes.md --generate-notes
           fi
           gh release upload "$TAG" "dist/qgpui-$VERSION-setup.exe" "dist/qgpui-$VERSION-macos.dmg" --clobber
+
+      # update.json tells installed copies of QGPUI about this version (File > Check for Updates,
+      # decision 0030). Its format is personal-ai-rules' update manifest (schema 1), as its
+      # release-publish.yml writes it; apps read it from releases/latest/download/update.json.
+      - name: Attach update.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SERVER_URL: ${{ github.server_url }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          base="$SERVER_URL/$GH_REPO/releases/download/$TAG"
+          asset() {
+            jq -n --arg name "$1" --arg url "$base/$1" \
+              --arg sha256 "$(sha256sum "dist/$1" | cut -d' ' -f1)" \
+              --argjson size "$(wc -c < "dist/$1" | tr -d ' ')" \
+              '{name: $name, url: $url, sha256: $sha256, size: $size}'
+          }
+          jq -n --arg version "${TAG#v}" --arg tag "$TAG" --argjson prerelease "$PRERELEASE" \
+            --arg published "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --rawfile notes dist/release-notes.md \
+            --arg url "$SERVER_URL/$GH_REPO/releases/tag/$TAG" \
+            --argjson windows "$(asset "qgpui-$VERSION-setup.exe")" \
+            --argjson macos "$(asset "qgpui-$VERSION-macos.dmg")" \
+            '{schema: 1, version: $version, tag: $tag, published: $published,
+              prerelease: $prerelease, notes: $notes, url: $url,
+              assets: {"macos": $macos, "windows-x86_64": $windows}}' > update.json
+          cat update.json
+          gh release upload "$TAG" update.json --clobber
