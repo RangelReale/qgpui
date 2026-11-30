@@ -1,24 +1,52 @@
 # Builds and tests every pull request and every push to master, on Windows and macOS. The Windows
 # job also builds the installer, and the macOS job the disk image (signed ad hoc), both without a
-# catalog, and keeps them as workflow artifacts for a week.
+# catalog, and keeps them as workflow artifacts for a week. The changes job decides what a change
+# needs: documentation builds nothing, pull requests build macOS only when they touch something
+# that can break it alone, and every push to master builds everything. Branch protection requires
+# only "CI result", which fails when any other job failed.
 name: CI
+
+# Pull request runs are titled "PR #<number>: <title>"; an empty run-name keeps GitHub's default.
+run-name: >-
+  ${{ github.event_name == 'pull_request'
+  && format('PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+  || '' }}
 
 on:
   push:
     branches: [master]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # docs, version or code, and which parts changed (personal-rules' reusable workflow).
+  changes:
+    uses: RangelReale/personal-ai-rules/.github/workflows/changes.yml@v0.5.1
+    with:
+      version-files: CMakeLists.txt
+      # Read by no job: the go-task wrappers, the local Qt setup, and the changelog tool, which
+      # the changelog job runs on every change anyway.
+      ignore: Taskfile.yml scripts/ tools/release-changelog.py
+      components: |
+        catalog-tool: tools/questports-payload
+      # The recipes are main code too (the C++ tests read them); the group also runs the catalog tool.
+      groups: |
+        recipes: data/
+      # Paths that only the macOS build uses.
+      full-paths: packaging/macos/ apps/qgpui/icons/macos/
+
   windows:
     name: Windows build and tests
+    needs: changes
+    if: needs.changes.outputs.main == 'true'
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v5
@@ -50,8 +78,12 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  # Pull requests build macOS only on "full" changes (workflows, presets, the paths above); every
+  # push to master builds it.
   macos:
     name: macOS build and tests
+    needs: changes
+    if: needs.changes.outputs.main == 'true' && needs.changes.outputs.full == 'true'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
@@ -86,6 +118,11 @@ jobs:
 
   catalog-tool:
     name: Catalog tool tests and recipe checks
+    needs: changes
+    if: >-
+      contains(fromJSON(needs.changes.outputs.components), 'catalog-tool')
+      || contains(fromJSON(needs.changes.outputs.groups), 'recipes')
+      || needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -112,3 +149,20 @@ jobs:
 
       - name: Check the fragments
         run: python3 tools/release-changelog.py check
+
+  # The only check branch protection requires. Skipped jobs pass, so jobs can be added without
+  # touching the protection: list every other job in needs.
+  ci-result:
+    name: CI result
+    needs: [changes, windows, macos, catalog-tool, changelog]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in success | skipped) ;; *) exit 1 ;; esac
+          done
