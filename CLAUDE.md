@@ -158,7 +158,7 @@ about external systems in research, and update architecture when the code change
   environment variable (it may be shared between projects), or else `.qt/`. `scripts/setup.ps1`
   and `scripts/setup.sh` (`task setup`) install it there; they pin the Qt version, and so do the
   presets and `.github/actions/setup-*-build`: change them together. The
-  presets set `QGPUI_QT_SUBDIR` (for example `6.8.3/msvc2022_64`) and `CMakeLists.txt` adds the
+  presets set `QGPUI_QT_SUBDIR` (for example `6.10.3/msvc2022_64`) and `CMakeLists.txt` adds the
   root. CMake caches the Qt it found: configure with `--fresh` after changing `QT_ROOT`.
 - Presets: `windows` (Visual Studio 2022; use it locally), `windows-ninja` (needs a developer
   prompt), `macos`.

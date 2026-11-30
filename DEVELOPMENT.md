@@ -23,9 +23,9 @@ describes the app for its users.
 
 ## Build
 
-Requirements: CMake 3.25, Qt 6.8 (Core, Network, Sql, Widgets, Test), a C++20 compiler. Set
+Requirements: CMake 3.25, Qt 6.10 (Core, Network, Sql, Widgets, Test), a C++20 compiler. Set
 `QT_ROOT` to the folder that holds Qt in aqtinstall's layout (for example `QT_ROOT=C:\Qt` with Qt
-in `C:\Qt\6.8.3\msvc2022_64`); without it, CMake looks in `.qt/` in the repository.
+in `C:\Qt\6.10.3\msvc2022_64`); without it, CMake looks in `.qt/` in the repository.
 
 `scripts/setup.ps1` (Windows) and `scripts/setup.sh` (macOS) install that Qt with
 [aqtinstall](https://github.com/miurahr/aqtinstall), through [uv](https://docs.astral.sh/uv/)'s
@@ -51,7 +51,7 @@ CMake warns and ships no adb when the files are missing.
 
 ### macOS
 
-Use the `macos` preset (Ninja), with Qt in `$QT_ROOT/6.8.3/macos`:
+Use the `macos` preset (Ninja), with Qt in `$QT_ROOT/6.10.3/macos`:
 
 ```bash
 cmake --preset macos -DQGPUI_PLATFORM_TOOLS=<platform-tools folder>
@@ -63,7 +63,8 @@ ctest --preset macos-debug
 `build/macos/bin/Debug/qgpui.app`; `task run` opens it. It loads Qt from `QT_ROOT`, so it runs
 only on the Mac that built it.
 
-- Qt 6.8 needs a macOS 15 SDK: with a newer SDK it draws flat push buttons. CMake picks the newest
+- Qt 6.8 needs a macOS 15 SDK: with a newer SDK it draws flat push buttons. QGPUI keeps that SDK
+  with Qt 6.10 until a Mac shows that 6.10 draws the newer controls well. CMake picks the newest
   installed one, such as the Command Line Tools' `MacOSX15.5.sdk`, and warns when there is none.
   Install the Command Line Tools for Xcode 16 if needed. Configure with `--fresh` after adding an
   SDK. See [decision 0020](docs/decisions/0020-macos-build.md).

@@ -3,9 +3,10 @@ cmake_minimum_required(VERSION 3.25)
 # macOS: Qt 6.8 and 6.9 draw widgets in the look macOS had before version 26. An app linked against
 # the macOS 26 SDK or later gets macOS 26's controls, and Qt draws those wrongly: push buttons
 # become flat rectangles. So build against the newest macOS 15 SDK that is installed (decision
-# 0020). This must happen before project(). Set CMAKE_OSX_SYSROOT to choose another SDK.
+# 0020). Qt 6.10 keeps the same SDK until a Mac shows that it draws macOS 26's controls well.
+# This must happen before project(). Set CMAKE_OSX_SYSROOT to choose another SDK.
 if(CMAKE_HOST_APPLE AND NOT CMAKE_OSX_SYSROOT AND "$ENV{SDKROOT}" STREQUAL ""
-   AND QGPUI_QT_SUBDIR MATCHES "^6\\.[89]\\.")
+   AND QGPUI_QT_SUBDIR MATCHES "^6\\.([89]|10)\\.")
     execute_process(COMMAND xcrun --show-sdk-platform-path
                     OUTPUT_VARIABLE qgpui_sdk_platform OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
     file(GLOB qgpui_sdks "${qgpui_sdk_platform}/Developer/SDKs/MacOSX15*.sdk"
@@ -28,7 +29,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-# The presets name Qt's folder below a root in aqtinstall's layout, for example 6.8.3/msvc2022_64.
+# The presets name Qt's folder below a root in aqtinstall's layout, for example 6.10.3/msvc2022_64.
 # The root is the QT_ROOT environment variable, for a Qt folder that several projects share, or
 # else .qt/ in the repository.
 if(QGPUI_QT_SUBDIR)
@@ -44,16 +45,16 @@ option(QGPUI_BUILD_TESTS "Build the tests" ON)
 option(QGPUI_BUILD_TOOLS "Build the developer tools in tools/" ON)
 option(QGPUI_BUILD_APPS "Build the applications in apps/" ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Network Sql)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Network Sql)
 if(QGPUI_BUILD_TESTS)
-    find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+    find_package(Qt6 6.10 REQUIRED COMPONENTS Test)
 endif()
 if(QGPUI_BUILD_TOOLS OR QGPUI_BUILD_APPS)
-    find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets)
+    find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 endif()
 qt_standard_project_setup()
 
-# Qt 6.8's FindWrapOpenGL links the AGL framework, which the macOS 26 SDK and later no longer
+# Qt 6.8's FindWrapOpenGL linked the AGL framework, which the macOS 26 SDK and later no longer
 # have. Nothing here uses AGL, so drop it.
 if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
     get_target_property(qgpui_gl_libs WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
