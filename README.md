@@ -17,6 +17,9 @@ QGPUI is at an early stage. Expect missing games and rough edges.
   filter by source platform, store, headset model, VR style, type, developer and port status.
   "Self-contained only" shows the games that need nothing you have to supply. Installed > Ready to
   install shows the games that need your files when QGPUI has found them all.
+- **Keep a list of games to install.** Mark a game as a favorite with Game > Favorite (Ctrl+D),
+  its context menu or the star button in its dialog. "Favorites only" shows just your favorites;
+  with Installed > Not on my headset it shows the ones you have not installed yet.
 - **Find your files.** QGPUI looks for the PC games a port needs in your Steam, GOG and Epic libraries.
   It looks for everything else in your files folder, one folder per game. You can also pick a file
   or folder by hand.
