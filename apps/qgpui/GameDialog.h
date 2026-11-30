@@ -13,6 +13,7 @@
 #include <optional>
 
 class CoverCache;
+class Favorites;
 class HeadsetConnection;
 class QGridLayout;
 class QGroupBox;
@@ -42,10 +43,12 @@ class GameDialog : public QDialog
     Q_OBJECT
 
 public:
-    // releases finds the newest release of the game's APK; the main window shares it. sourceLabel
-    // is the catalog's name for the game's origin platform, such as "PC".
+    // releases finds the newest release of the game's APK, and favorites holds the user's favorite
+    // games; the main window shares both. sourceLabel is the catalog's name for the game's origin
+    // platform, such as "PC".
     GameDialog(const questports::Game& game, HeadsetConnection* headset, CoverCache* covers,
-               installer::ReleaseLookup* releases, const QString& sourceLabel, QWidget* parent = nullptr);
+               installer::ReleaseLookup* releases, Favorites* favorites, const QString& sourceLabel,
+               QWidget* parent = nullptr);
 
     QString slug() const { return m_game.slug; }
 
@@ -111,6 +114,7 @@ private:
     HeadsetConnection* m_headset;
     CoverCache* m_covers;
     installer::ReleaseLookup* m_releases;
+    Favorites* m_favorites;
     std::optional<installer::Recipe> m_recipe;
     QString m_recipeError;
     QList<ResolvedInput> m_inputs;

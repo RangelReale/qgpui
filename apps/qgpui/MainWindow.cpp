@@ -1,6 +1,7 @@
 #include "MainWindow.h"
 
 #include "CoverCache.h"
+#include "Favorites.h"
 #include "GameDialog.h"
 #include "GameListModel.h"
 #include "GameSortModel.h"
@@ -156,6 +157,7 @@ MainWindow::MainWindow(QWidget* parent)
     , m_store(new QComboBox(this))
     , m_onHeadset(new QComboBox(this))
     , m_selfContained(new QCheckBox(tr("Self-&contained only"), this))
+    , m_favoritesOnly(new QCheckBox(tr("Favorit&es only"), this))
     , m_runsOn(new QComboBox(this))
     , m_vrStyle(new QComboBox(this))
     , m_noPcNeeded(new QCheckBox(tr("&No PC needed"), this))
@@ -166,6 +168,7 @@ MainWindow::MainWindow(QWidget* parent)
     , m_status(new QLabel(this))
     , m_headset(new HeadsetConnection(this))
     , m_releases(new installer::ReleaseLookup(this))
+    , m_favorites(new Favorites(this))
     , m_headsetStatus(new QToolButton(this))
 {
     setWindowTitle(QStringLiteral("QGPUI"));
@@ -223,6 +226,22 @@ MainWindow::MainWindow(QWidget* parent)
     m_openGameAction->setStatusTip(tr("Open the selected game: its files, its state on the headset, and Install"));
     m_view->setContextMenuPolicy(Qt::ActionsContextMenu);
     m_view->addAction(m_openGameAction);
+    m_favoriteAction = game->addAction(tr("&Favorite"));
+    m_favoriteAction->setCheckable(true);
+    m_favoriteAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
+    m_favoriteAction->setStatusTip(tr("Mark the selected game as a favorite, to install later"));
+    connect(m_favoriteAction, &QAction::triggered, this, [this](bool checked) {
+        if (const questports::Game* game = selectedGame())
+            m_favorites->setFavorite(game->slug, checked);
+    });
+    m_view->addAction(m_favoriteAction);
+    m_model->setFavorites(m_favorites->slugs());
+    connect(m_favorites, &Favorites::changed, this, [this] {
+        m_model->setFavorites(m_favorites->slugs());
+        if (m_sorted->filter().favoritesOnly)
+            m_sorted->refilter();
+        updateGameActions();
+    });
     // Double-click or Enter.
     connect(m_view, &QListView::activated, this, &MainWindow::openGameAt);
     // Not currentChanged: the view sends it before it selects the item, so the game would still
@@ -338,6 +357,8 @@ void MainWindow::createToolBar()
 
     m_selfContained->setToolTip(tr("Games QGPUI installs on its own: no files from you, or only files anyone can get for free"));
     toolBar->addWidget(m_selfContained);
+    m_favoritesOnly->setToolTip(tr("Games you marked as favorites, to install later"));
+    toolBar->addWidget(m_favoritesOnly);
 
     // Pushes Clear to the right end of the bar.
     auto* stretch = new QWidget(toolBar);
@@ -350,7 +371,7 @@ void MainWindow::createToolBar()
     filterChanged();
     for (QComboBox* box : {m_source, m_store, m_onHeadset, m_runsOn, m_vrStyle, m_category, m_developer, m_portStatus})
         connect(box, &QComboBox::currentIndexChanged, this, &MainWindow::filterChanged);
-    for (QCheckBox* box : {m_selfContained, m_noPcNeeded})
+    for (QCheckBox* box : {m_selfContained, m_favoritesOnly, m_noPcNeeded})
         connect(box, &QCheckBox::toggled, this, &MainWindow::filterChanged);
 }
 
@@ -468,7 +489,7 @@ void MainWindow::resetFilters()
         const QSignalBlocker blocker(box);
         box->setCurrentIndex(0);
     }
-    for (QCheckBox* box : {m_selfContained, m_noPcNeeded}) {
+    for (QCheckBox* box : {m_selfContained, m_favoritesOnly, m_noPcNeeded}) {
         const QSignalBlocker blocker(box);
         box->setChecked(false);
     }
@@ -482,6 +503,7 @@ void MainWindow::filterChanged()
     filter.store = GameFlags::fromInt(m_store->currentData().toInt());
     filter.headset = GameFilter::Headset(m_onHeadset->currentData().toInt());
     filter.selfContainedOnly = m_selfContained->isChecked();
+    filter.favoritesOnly = m_favoritesOnly->isChecked();
     filter.runsOn = m_runsOn->currentData().toString();
     filter.vrStyle = m_vrStyle->currentData().toString();
     filter.noPcNeededOnly = m_noPcNeeded->isChecked();
@@ -693,6 +715,8 @@ void MainWindow::updateGameActions()
 {
     const questports::Game* game = selectedGame();
     m_openGameAction->setEnabled(game != nullptr);
+    m_favoriteAction->setEnabled(game != nullptr);
+    m_favoriteAction->setChecked(game && m_favorites->contains(game->slug));
 }
 
 void MainWindow::openGame()
@@ -709,7 +733,8 @@ void MainWindow::openGameAt(const QModelIndex& index)
     const questports::Game& game = m_model->game(m_sorted->mapToSource(index).row());
     QPointer<GameDialog>& dialog = m_gameDialogs[game.slug];
     if (!dialog) {
-        dialog = new GameDialog(game, m_headset, m_covers, m_releases, m_sourceLabels.value(game.originPlatform), this);
+        dialog = new GameDialog(game, m_headset, m_covers, m_releases, m_favorites, m_sourceLabels.value(game.originPlatform),
+                                this);
         connect(dialog, &GameDialog::installFinished, this, &MainWindow::findHeadsetGames);
         // The user may have added files for the game, or picked them, while it was open.
         connect(dialog, &QDialog::finished, this, &MainWindow::findLibraries);

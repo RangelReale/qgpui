@@ -94,6 +94,8 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
     case Qt::ToolTipRole: {
         const GameFlags flags = this->flags(index.row());
         QStringList lines{game.title};
+        if (flags & GameFlag::Favorite)
+            lines.append(tr("In your favorites"));
         if (flags & GameFlag::InstalledByQgpui)
             lines.append(tr("On your headset, installed by QGPUI"));
         else if (flags & GameFlag::InstalledOutsideQgpui)
@@ -116,6 +118,8 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
         QPixmap cover = m_covers->cover(game.coverUrl);
         const GameFlags flags = this->flags(index.row());
         QList<Tag> tags;
+        if (flags & GameFlag::Favorite)
+            tags.append({QStringLiteral("★ ") + tr("Favorite"), QColor(191, 144, 0, 235)});
         if (flags & (GameFlag::InstalledByQgpui | GameFlag::InstalledOutsideQgpui))
             tags.append({tr("Installed"), QColor(46, 125, 50, 235)});
         if (flags & GameFlag::UpdateAvailable)
@@ -135,7 +139,16 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
 GameFlags GameListModel::flags(int row) const
 {
     const QString& slug = m_games.at(row).slug;
-    return m_selling.at(row) | m_holding.value(slug) | m_onHeadset.value(slug);
+    GameFlags flags = m_selling.at(row) | m_holding.value(slug) | m_onHeadset.value(slug);
+    if (m_favorites.contains(slug))
+        flags |= GameFlag::Favorite;
+    return flags;
+}
+
+void GameListModel::setFavorites(const QSet<QString>& favorites)
+{
+    m_favorites = favorites;
+    flagsChanged();
 }
 
 void GameListModel::setLibraries(const QHash<QString, GameFlags>& holding)
