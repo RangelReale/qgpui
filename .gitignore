@@ -1,5 +1,7 @@
 /build/
 /.qt/
+# Written by aqtinstall (scripts/setup.ps1, scripts/setup.sh) in the folder it runs from.
+aqtinstall.log
 /CMakeUserPresets.json
 .vs/
 .vscode/
