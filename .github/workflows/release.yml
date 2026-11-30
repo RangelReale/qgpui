@@ -26,27 +26,42 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v5
 
+      # vX.Y.Z is a release, vX.Y.Z-rc.N a release candidate of X.Y.Z, published as a prerelease.
+      # Both must match the version X.Y.Z in project().
       - name: Check the tag against the project version
         id: version
         env:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(sed -nE 's/^project\(qgpui VERSION ([0-9.]+).*/\1/p' CMakeLists.txt | head -n 1)
-          if [ "v$version" != "$TAG" ]; then
-            echo "::error::Tag $TAG does not match the project version $version in CMakeLists.txt."
-            exit 1
-          fi
+          case "$TAG" in
+            "v$version") prerelease=false ;;
+            "v$version"-rc.[0-9]*) prerelease=true ;;
+            *)
+              echo "::error::Tag $TAG does not match the project version $version in CMakeLists.txt."
+              exit 1
+              ;;
+          esac
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
 
       # The release notes start with the version's section of CHANGELOG.md (decision 0027). Taking
-      # it here fails the release before the builds when the section is missing.
+      # it here fails the release before the builds when the section is missing. A release
+      # candidate comes before that section exists, so its notes are GitHub's list alone.
       - name: Take the release notes from the changelog
         env:
           VERSION: ${{ steps.version.outputs.version }}
-        run: python3 tools/release-changelog.py notes "$VERSION" > release-notes.md
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = true ]; then
+            echo "Release candidate for QGPUI $VERSION." > release-notes.md
+          else
+            python3 tools/release-changelog.py notes "$VERSION" > release-notes.md
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -271,6 +286,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.prepare.outputs.version }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
         run: |
           ls -l dist
           for file in "qgpui-$VERSION-setup.exe" "qgpui-$VERSION-macos.dmg"; do
@@ -278,6 +294,9 @@ jobs:
           done
           if ! gh release view "$TAG" > /dev/null 2>&1; then
             # gh puts the changelog's section first, and GitHub's list of merged pull requests below it.
-            gh release create "$TAG" --verify-tag --title "QGPUI $VERSION"               --notes-file dist/release-notes.md --generate-notes
+            flags=()
+            if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+            gh release create "$TAG" --verify-tag --title "QGPUI ${TAG#v}" "${flags[@]}" \
+              --notes-file dist/release-notes.md --generate-notes
           fi
           gh release upload "$TAG" "dist/qgpui-$VERSION-setup.exe" "dist/qgpui-$VERSION-macos.dmg" --clobber

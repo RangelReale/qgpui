@@ -25,7 +25,12 @@ describes the app for its users.
 
 Requirements: CMake 3.25, Qt 6.8 (Core, Network, Sql, Widgets, Test), a C++20 compiler. Set
 `QT_ROOT` to the folder that holds Qt in aqtinstall's layout (for example `QT_ROOT=C:\Qt` with Qt
-in `C:\Qt\6.8.3\msvc2022_64`).
+in `C:\Qt\6.8.3\msvc2022_64`); without it, CMake looks in `.qt/` in the repository.
+
+`scripts/setup.ps1` (Windows) and `scripts/setup.sh` (macOS) install that Qt with
+[aqtinstall](https://github.com/miurahr/aqtinstall), through [uv](https://docs.astral.sh/uv/)'s
+`uvx`, into `QT_ROOT` or `.qt/`, and do nothing when it is already there; `task setup` runs the
+one for the current OS. The Qt version is pinned in both scripts and in `CMakePresets.json`.
 
 ```bash
 cmake --preset windows
@@ -127,9 +132,18 @@ builds and tests on Windows and macOS, builds the Windows installer and the macO
 catalog tool's tests and recipe checks, and checks the changelog fragments. The CI disk image is signed ad hoc, so on another Mac it
 opens only after **Open Anyway** in **System Settings > Privacy & Security**.
 
-`master` is protected on GitHub. Every change reaches it through a pull request, and a pull request
-can be merged only when both CI jobs pass. Nobody can push to `master` directly, force-push it or
-delete it, and nobody can bypass these rules. No approving review is needed.
+A first job, `changes`, decides what a change needs, so CI runs only that. A change to
+documentation alone (`docs/`, Markdown, `Taskfile.yml`, `scripts/`) builds nothing. The catalog
+tool runs when `tools/questports-payload/` or `data/` changes. A pull request builds macOS only
+when it touches a workflow, the presets or the macOS-only paths (`packaging/macos/`,
+`apps/qgpui/icons/macos/`); every push to `master` builds everything. The path rules are in
+`ci.yml`'s `changes` job: update them when a change adds a folder or a job. The last job, `CI
+result`, fails when any other job failed; skipped jobs pass.
+
+`master` is protected on GitHub. Every change reaches it through a pull request, merged with a
+merge commit, and a pull request can be merged only when `CI result` passes on a branch that is
+up to date with `master`. Nobody can push to `master` directly, force-push it or delete it, and
+nobody can bypass these rules. No approving review is needed.
 
 To release:
 
@@ -159,7 +173,11 @@ catalog is not published as a file of its own. The release notes are the version
 `CHANGELOG.md`, followed by GitHub's list of merged pull requests. The workflow fails before it
 builds anything if the tag does not match the project version, or if `CHANGELOG.md` has no section
 for it. To make a release again, run the Release workflow by hand from its tag, under **Use
-workflow from**. See [decision 0019](docs/decisions/0019-releases-and-the-installer.md),
+workflow from**.
+
+A tag `vX.Y.Z-rc.N` on a commit whose `project()` version is `X.Y.Z` publishes a release candidate:
+the same build, published as a prerelease, before `CHANGELOG.md` has the version's section. Its
+notes are GitHub's list of merged pull requests. See [decision 0019](docs/decisions/0019-releases-and-the-installer.md),
 [decision 0022](docs/decisions/0022-macos-release.md) and
 [decision 0027](docs/decisions/0027-changelog-fragments.md).
 
