@@ -31,6 +31,8 @@ QGPUI is at an early stage. Expect missing games and rough edges.
   Wi-Fi.
 - **Keep the headset awake.** The eye button on the toolbar keeps the headset's screen on while you
   work, even when you take it off. File > Settings (QGPUI > Settings on a Mac) can also do this during each install.
+- **Stay up to date.** Once a day QGPUI checks for a new version of itself and offers to download
+  it. File > Check for Updates checks right away; File > Settings turns the daily check off.
 
 QGPUI works without a headset connected. You can browse the catalog and check your files at any
 time.

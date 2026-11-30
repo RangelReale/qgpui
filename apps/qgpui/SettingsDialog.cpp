@@ -1,6 +1,7 @@
 #include "SettingsDialog.h"
 
 #include "GameDialog.h"
+#include "UpdateNotifier.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
@@ -22,6 +23,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
     : QDialog(parent)
     , m_filesFolder(new QLineEdit(this))
     , m_keepAwake(new QCheckBox(tr("Keep the headset's screen on during installs"), this))
+    , m_checkForUpdates(new QCheckBox(tr("Check for a new version of QGPUI once a day"), this))
 {
     setWindowTitle(tr("Settings"));
 
@@ -60,9 +62,15 @@ SettingsDialog::SettingsDialog(QWidget* parent)
     installLayout->addWidget(m_keepAwake);
     installLayout->addWidget(keepAwakeHelp);
 
+    m_checkForUpdates->setChecked(UpdateNotifier::automaticChecks());
+    auto* updatesBox = new QGroupBox(tr("Updates"), this);
+    auto* updatesLayout = new QVBoxLayout(updatesBox);
+    updatesLayout->addWidget(m_checkForUpdates);
+
     auto* layout = new QVBoxLayout(this);
     layout->addWidget(filesBox);
     layout->addWidget(installBox);
+    layout->addWidget(updatesBox);
     layout->addStretch();
     layout->addWidget(buttons);
     resize(480, sizeHint().height());
@@ -92,5 +100,6 @@ void SettingsDialog::accept()
     if (!folder.isEmpty())
         GameDialog::setFilesRoot(QDir::cleanPath(QDir::fromNativeSeparators(folder)));
     setKeepAwakeWhileInstalling(m_keepAwake->isChecked());
+    UpdateNotifier::setAutomaticChecks(m_checkForUpdates->isChecked());
     QDialog::accept();
 }

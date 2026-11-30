@@ -199,6 +199,10 @@ MainWindow::MainWindow(QWidget* parent)
             findLibraries();
     });
     settings->setMenuRole(QAction::PreferencesRole);
+    // On macOS, Qt moves this into the application menu, below About.
+    QAction* checkForUpdates = file->addAction(tr("Check for &Updates..."), this,
+                                               &MainWindow::checkForUpdatesRequested);
+    checkForUpdates->setMenuRole(QAction::ApplicationSpecificRole);
 #ifndef Q_OS_MACOS
     file->addSeparator();
 #endif

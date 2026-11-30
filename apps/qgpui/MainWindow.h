@@ -44,6 +44,10 @@ public:
 
     HeadsetConnection* headset() const { return m_headset; }
 
+signals:
+    // File > Check for Updates (UpdateNotifier::checkNow).
+    void checkForUpdatesRequested();
+
 private:
     void reloadCatalog();
     void createToolBar();
