@@ -1,0 +1,88 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "vtmb-resource-vr",
+  "support": "guided",
+  "checkedAgainst": {
+    "packageName": "diy.resource.vtmb.vulkan",
+    "version": "v0.1.2",
+    "targetPath": "/sdcard/vtmb/"
+  },
+  "requirements": {
+    "freeSpaceMB": 6000
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "alex-nax/resource",
+      "tag": "^v\\d",
+      "asset": "^vtmb-re_source-[\\d-]+\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bloodlines",
+      "kind": "pc-install",
+      "label": "Vampire: The Masquerade - Bloodlines (2004)",
+      "help": "Your installed copy of the original Bloodlines from Steam or GOG. QGPUI copies its whole Vampire folder. Bloodlines 2 is a different game and does not work.",
+      "stores": [
+        { "store": "steam", "appId": "2600", "installDir": "Vampire The Masquerade - Bloodlines" },
+        { "store": "gog", "appId": "1207659240" }
+      ],
+      "detect": ["Vampire/pack000.vpk"]
+    },
+    {
+      "id": "patch-pack",
+      "kind": "pc-install",
+      "label": "Unofficial Patch pack for re:Source, unzipped",
+      "help": "Download resource-unofficial-patch-...-sidequest.zip from the port's release page (the release that has the Quest APK), unzip it and choose the vtmb folder inside, which holds Unofficial_Patch, credits and pack.json. The patch is by Werner Spahl (Wesp5).",
+      "free": true,
+      "preparedWith": {
+        "tool": "re:Source releases",
+        "url": "https://github.com/alex-nax/resource/releases",
+        "help": "Download the Unofficial Patch ZIP from the same release as the Quest APK and unzip it."
+      },
+      "detect": ["pack.json", "Unofficial_Patch"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The guide has the user choose Allow game file access on the first launch; the app reads the game and keeps saves in /sdcard/vtmb."
+    },
+    {
+      "do": "push",
+      "input": "bloodlines",
+      "map": [{ "from": "Vampire/**", "to": "/sdcard/vtmb/Vampire/" }]
+    },
+    {
+      "do": "push",
+      "input": "patch-pack",
+      "map": [
+        { "from": "Unofficial_Patch/**", "to": "/sdcard/vtmb/Unofficial_Patch/" },
+        { "from": "credits/**", "to": "/sdcard/vtmb/credits/" },
+        { "from": "pack.json", "to": "/sdcard/vtmb/pack.json" }
+      ]
+    },
+    {
+      "do": "verify",
+      "files": ["/sdcard/vtmb/Vampire/pack000.vpk", "/sdcard/vtmb/pack.json"],
+      "why": "The app stays on its setup screen unless Vampire/pack000.vpk sits directly in /sdcard/vtmb/Vampire."
+    },
+    {
+      "do": "tell",
+      "text": "Open VtMB VR [re:Source] from Library > Unknown Sources. If it asks for file access, choose Allow game file access and enable it. Pick Basic or Plus of the Unofficial Patch in the game's Mods menu. When you update later, install over the old app and never uninstall it first: that deletes its private saves."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "re:Source Companion (Windows)",
+      "url": "https://github.com/alex-nax/resource/releases",
+      "help": "Download vtmb-companion-...-windows-x64.zip, run vtmb-companion.exe, connect the headset by USB and press Set up everything left. It installs the app, copies your game files and the patch pack, keeps your saves and updates the game later."
+    }
+  ],
+  "notes": "Guided because the user downloads and unzips the patch pack (about 760 MB) by hand. Release layout on 2026-11-30: v0.1.2 has vtmb-re_source-0-1-2.apk and resource-unofficial-patch-11.5-resource.20261106c-sidequest.zip; v0.1.3 is PC VR only (a setup.exe), and the Quest stays on 0.1.2 for now. Companion, pack and kimodo-loco releases have no APK; the tag pattern skips them anyway. The pack's inner layout (vtmb/Unofficial_Patch, vtmb/credits, vtmb/pack.json) comes from instructions.md; the zip was not downloaded, so the detect paths are unchecked. A new APK usually needs the matching new pack (0.1.2 did), which QGPUI cannot tell apart; the help says to use the pack from the APK's release. The GOG install folder name is not known, so GOG is found by product ID only (1207659240, checked with GOG's API); Steam appid 2600 and its folder name were checked with SteamCMD data. The guide launches the app once to create /sdcard/vtmb; the grant and the push replace that. Saves go to /sdcard/vtmb/saves and are not touched."
+}

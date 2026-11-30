@@ -1,0 +1,39 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "bully-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "org.dolphinemu.dolphinemu.quest.bully.recover2",
+    "version": "v0.0.1-r40",
+    "targetPath": "/sdcard/Bully VR/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "crtx01/BullyVR",
+      "prerelease": true,
+      "asset": "^BullyVR-RecoveryPlus-r\\d+\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "Bully: Scholarship Edition disc image (Wii, USA)",
+      "help": "Your own US Wii disc image of Bully: Scholarship Edition (RB7E54). Unzip it first. Other regions are not supported.",
+      "extensions": [".iso", ".rvz", ".wbfs", ".wia", ".gcz", ".ciso"],
+      "disc": { "platform": "wii", "gameId": "RB7E54" }
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "disc", "map": [{ "to": "/sdcard/Bully VR/" }] },
+    {
+      "do": "tell",
+      "text": "Open BullyVR Recovery+ from Library > Unknown Sources. Use Add Games / Add folder and select the Bully VR folder. The VR menus start in English; Portuguese is in the settings. This is a pre-alpha test build: crashes are expected."
+    }
+  ],
+  "notes": "Every release is a pre-release. The asset pattern takes the Recovery+ builds only (r34, r40); older releases carry BullyVR-Demo.apk, BullyVR-Recovery-Test*.apk and BullyVR-0.0.1-test.apk, which may have other package names. The package name is confirmed in the repository's tools/recoveryplus_session.py. Updates keep saves only over an install signed with the same key. The guide names no image formats; the extensions are Dolphin's usual ones. QGPUI can only read the header of uncompressed images, so the disc check may not apply to RVZ, WIA, GCZ or CISO."
+}

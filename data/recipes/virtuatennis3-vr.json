@@ -1,0 +1,61 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "virtuatennis3-vr",
+  "support": "manual",
+  "checkedAgainst": {
+    "packageName": "org.lindbergh.vt3.vr",
+    "version": "v0.1.0",
+    "targetPath": "/sdcard/VirtuaTennis3/"
+  },
+  "requirements": {
+    "freeSpaceMB": 2500
+  },
+  "apks": [
+    {
+      "source": "manual",
+      "page": "https://github.com/mrchrisster/virtuatennis3-vr",
+      "asset": "^VirtuaTennis3VR\\.apk$",
+      "help": "No APK is distributed: the app holds code translated from the game, so you build your own. Clone the repository and run scripts/build-quest-windows.ps1 C:\\path\\to\\disk0 (Windows) or scripts/build-quest-from-my-copy.sh /path/to/disk0 (Mac). Then pick quest/VirtuaTennis3VR.apk here."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disk0",
+      "kind": "pc-install",
+      "label": "Virtua Tennis 3 arcade game folder (disk0)",
+      "help": "Your own Virtua Tennis 3 Lindbergh dump, Rev. A or Rev. C: the disk0 folder that holds vt3_Lindbergh/, shader/ and lib/libCg.so. Use the same folder you built the APK from.",
+      "detect": ["vt3_Lindbergh/vt3_Lindbergh_HD", "lib/libCg.so"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The app reads the game files from /sdcard/VirtuaTennis3. The build script grants this the same way."
+    },
+    {
+      "do": "push",
+      "input": "disk0",
+      "map": [
+        { "from": "vt3_Lindbergh/**", "to": "/sdcard/VirtuaTennis3/vt3_Lindbergh/" },
+        { "from": "shader/**", "to": "/sdcard/VirtuaTennis3/shader/" },
+        { "from": "lib/**", "to": "/sdcard/VirtuaTennis3/lib/" }
+      ]
+    },
+    {
+      "do": "tell",
+      "text": "Open Virtua Tennis 3 VR from Library > Unknown Sources. The left menu button opens the settings panel, where you switch between Classic and VR. On a Quest 3S or Pro, lower the picture settings if the frame rate drops."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "Virtua Tennis 3 VR build script",
+      "url": "https://github.com/mrchrisster/virtuatennis3-vr",
+      "help": "Builds the APK from your own arcade folder. With --install (Mac) or -Install (Windows) it also installs the app and copies the game files to the headset, so you do not need QGPUI for this game. It needs Git, CMake, Ninja, Python, a JDK and the Android SDK with NDK 27 or 28."
+    }
+  ],
+  "notes": "Still built on the PC. The README says there is no download of the app, but release v0.2.0 (2026-11-17) has no assets and its body links a user-attachment, VirtuaTennis3VR.apk.zip (about 24.6 MB). It is not used here because the README says everyone builds their own; ask the user before switching to a url source with inZip. The push copies what games/vt3/game.conf names (GAME_PARTS=\"vt3_Lindbergh shader lib\", HEADSET_DIR=/sdcard/VirtuaTennis3, about 1.8 GB); the script leaves out *.scc, *~, thumbs.db, picasa.ini and CVS folders, which QGPUI pushes too. The script checks vt3_Lindbergh/vt3_Lindbergh_HD by SHA-256 4bc1ff1735b382f9dd6246656cdeaa3260193283aa494d3e745ad83655d3c9aa and lib/libCg.so (2,170,374 bytes), and the player .efo models; QGPUI checks none of these. The script grants the appop with --uid. The payload's latest_version is v0.1.0, the repository's newest release is v0.2.0."
+}

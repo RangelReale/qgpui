@@ -1,0 +1,42 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "warioware-twisted-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.wariowaretwistedrecomp.quest",
+    "version": "v0.2.0-quest",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "mrchrisster/WarioWareTwistedRecomp",
+      "tag": "-quest$",
+      "asset": "^warioware_twisted-quest-release\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "rom",
+      "kind": "file",
+      "label": "WarioWare: Twisted! ROM (USA)",
+      "help": "Your own WarioWare - Twisted! (USA) Game Boy Advance ROM, a 16 MiB .gba file. No BIOS is needed.",
+      "extensions": [".gba"],
+      "sha1": [
+        { "hash": "f0102d0d6f7596fe853d5d0a94682718278e083a", "label": "WarioWare - Twisted! (USA)" }
+      ],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "rom", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open WarioWare: Twisted! VR from Library > Unknown Sources. Press Select ROM, pick your ROM in Download, then Play. Later launches go straight into the game. Twist your wrist to turn the cartridge's gyroscope."
+    }
+  ],
+  "notes": "The README names /sdcard/Download/ as the adb route for the ROM; the app's Select ROM picker takes it from there. The repository also builds Windows and Android phone versions (the README links an android-v0.0.4 release), so the tag pattern keeps to the -quest releases and the asset name to the Quest APK. Quest 3 and 3S."
+}

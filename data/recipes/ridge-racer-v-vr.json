@@ -1,0 +1,47 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "ridge-racer-v-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.bilko.rr5vr",
+    "version": "v0.3.0"
+  },
+  "requirements": { "freeSpaceMB": 3000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/ridgeracer5-vr",
+      "asset": "^RidgeRacerV-VR-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "Ridge Racer V disc image (PS2, US, SLUS-20002)",
+      "help": "Your own US disc image of Ridge Racer V (SLUS-20002) as an .iso file. Any file name works; the app checks the version itself.",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "disc",
+      "map": [{ "to": "/sdcard/RidgeRacerV/" }]
+    },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The game reads the disc image from /sdcard/RidgeRacerV. The guide has the user allow access to all files on the first start."
+    },
+    {
+      "do": "tell",
+      "text": "Open Ridge Racer V VR from Library > Unknown Sources. If it asks for access to all files, allow it. If the disc image is missing or the wrong version, the app says so in the headset. Saves are kept in RidgeRacerV/memcard.ps2."
+    }
+  ],
+  "notes": "Quest 3 only. v0.3.0 is a full release, not a pre-release; it also holds SHA256SUMS.txt. The payload's install entry has no targetPath; /sdcard/RidgeRacerV/ comes from the guide and the port's internal_storage_path. The size of the US ISO is not given; 3000 MB is a guess that covers a single-layer PS2 CD or DVD image of this game. Package name confirmed in the APK's manifest."
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "wario-land-4-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.wl4recomp.quest",
+    "version": "v0.1.0",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "mrchrisster/wario-land-4-vr",
+      "asset": "^wario-land-4-vr-quest\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "rom",
+      "kind": "file",
+      "label": "Wario Land 4 ROM (USA, Europe)",
+      "help": "Your own Wario Land 4 (USA, Europe) Game Boy Advance ROM, a .gba file. No BIOS is needed.",
+      "extensions": [".gba"],
+      "sha1": [
+        { "hash": "b9fe05a8080e124b67bce6a623234ee3b518a2c1", "label": "Wario Land 4 (USA, Europe)" }
+      ],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "rom", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open Wario Land 4 VR from Library > Unknown Sources and select your ROM in Download. The app checks it and copies it in once, so you can delete it from Download afterwards. The left menu button opens the options."
+    }
+  ],
+  "notes": "The app picks the ROM with a file picker on first launch and checks the SHA-1 the guide gives; Download is the guide's suggestion, not a fixed path. The payload lists no supported headsets. Releases carry only the Quest APK (v0.1.0)."
+}

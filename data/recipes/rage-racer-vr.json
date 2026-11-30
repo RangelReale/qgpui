@@ -1,0 +1,44 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "rage-racer-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "org.rageracer.quest",
+    "version": "v0.6.5-rc1",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "Thoreman/rage-racer-pc",
+      "prerelease": true,
+      "asset": "^rage-racer-vr-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "Rage Racer disc image (.cue and .bin, or .chd)",
+      "help": "Your own Rage Racer PlayStation disc image, Europe, USA or Japan: the .cue with every .bin track it lists, or a single .chd with Rage Racer in its name. Unzip it first.",
+      "extensions": [".cue", ".bin", ".chd"],
+      "multiple": true,
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "disc",
+      "map": [{ "to": "/sdcard/Android/data/org.rageracer.quest/files/disc/" }]
+    },
+    {
+      "do": "tell",
+      "text": "Open Rage Racer VR from Library > Unknown Sources and press Start Rage Racer. Right trigger accelerates, left trigger brakes, the left stick steers, and holding X recentres the seat."
+    }
+  ],
+  "notes": "Every release is a pre-release. The repository also publishes PC builds under -pc tags (Rage-Racer-VR-*-windows-x86_64.zip); the asset pattern skips them. The repository's android/README.md says that copying the image into Android/data/org.rageracer.quest/files/disc/ skips the setup panel, so QGPUI pushes there rather than to the payload's Download folder. Not tested on a headset. Only Quest 3 is tested by the port."
+}

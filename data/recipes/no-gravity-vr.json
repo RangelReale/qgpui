@@ -1,0 +1,28 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "no-gravity-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.bilko.nogravityvr",
+    "version": "v0.1.1-beta"
+  },
+  "requirements": { "freeSpaceMB": 200 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "SgtBilko76/NoGravity-VR",
+      "asset": "^NoGravity-VR-.*\\.apk$"
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "tell",
+      "text": "Open No Gravity VR from Library > Unknown Sources. The first launch takes a few seconds longer while the game data is unpacked."
+    }
+  ],
+  "notes": "Quest 3 tested; Quest 2, 3S and Pro untested. v0.1.1-beta is a full release, not a pre-release. It also holds NoGravity-VR-v0.1.1-beta.apk.sha256, which the asset pattern's $ excludes. The APK is signed with a debug key, so a later release signed properly would need an uninstall. Package name confirmed in the APK's manifest."
+}

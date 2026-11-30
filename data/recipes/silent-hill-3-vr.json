@@ -1,0 +1,41 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "silent-hill-3-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "dev.sh3quest.vr",
+    "version": "v0.1.11"
+  },
+  "requirements": { "freeSpaceMB": 6000 },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "moistman42069/SilentHill3-Quest-VR",
+      "asset": "^SH3QuestVR-[\\d.]+\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "game",
+      "kind": "pc-install",
+      "label": "Silent Hill 3 for PC (2003)",
+      "help": "The \"SILENT HILL 3\" folder of your own PC copy, any edition: sh3.exe and the data folder (79 files, about 5 GB). The exe as installed from the disc, a no-CD exe or one changed by the SH3 PC Fix all work. The PS2 game and the HD Collection do not.",
+      "detect": ["sh3.exe"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "game",
+      "map": [{ "to": "/sdcard/Android/data/dev.sh3quest.vr/files/game/" }]
+    },
+    {
+      "do": "tell",
+      "text": "Open SH3 Quest VR from Library > Unknown Sources. QGPUI has already copied the game into the app's folder: if the launcher asks for the game folder, press Check again instead. Then press PLAY IN VR. Install updates over the old version and do not uninstall first: uninstalling deletes the copied game and your saves."
+    }
+  ],
+  "notes": "The repository's docs/RELEASE-NOTES-0.1.11.md (Installing, step 4): the launcher copies the game into Android/data/dev.sh3quest.vr/files/game, and copying the folder's contents there over USB and pressing Check again also works; QGPUI does the latter, which saves copying 5 GB twice. Not tested on a headset. The launcher's .zip route is not modelled. Silent Hill 3 is not sold on Steam, GOG or Epic, so the input has no stores; detect could also name files in data/, but the release notes give no file names. The guide says v0.1.10 while the payload's version and download are v0.1.11."
+}
