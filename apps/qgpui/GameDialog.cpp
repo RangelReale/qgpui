@@ -1,6 +1,7 @@
 #include "GameDialog.h"
 
 #include "CoverCache.h"
+#include "Favorites.h"
 #include "GameFlags.h"
 #include "GuideView.h"
 #include "HeadsetConnection.h"
@@ -188,12 +189,14 @@ void GameDialog::setFilesRoot(const QString& folder)
 }
 
 GameDialog::GameDialog(const questports::Game& game, HeadsetConnection* headset, CoverCache* covers,
-                       installer::ReleaseLookup* releases, const QString& sourceLabel, QWidget* parent)
+                       installer::ReleaseLookup* releases, Favorites* favorites, const QString& sourceLabel,
+                       QWidget* parent)
     : QDialog(parent)
     , m_game(game)
     , m_headset(headset)
     , m_covers(covers)
     , m_releases(releases)
+    , m_favorites(favorites)
     , m_cover(new QLabel(this))
     , m_headsetState(new QLabel(this))
     , m_installedBadge(new QLabel(this))
@@ -262,6 +265,26 @@ GameDialog::GameDialog(const questports::Game& game, HeadsetConnection* headset,
         addBadge(text, tr("Status of the port"), colour);
     }
     badges->addStretch();
+
+    // Favorite: the main window's Favorites only filter lists the games to install later.
+    auto* favorite = new QPushButton(this);
+    favorite->setCheckable(true);
+    favorite->setToolTip(tr("Mark the game as a favorite, to install later. "
+                            "Favorites only, in the main window, lists your favorites."));
+    const auto showFavorite = [this, favorite] {
+        const bool on = m_favorites->contains(m_game.slug);
+        favorite->setChecked(on);
+        favorite->setText(on ? QStringLiteral("★ ") + tr("Fa&vorite")
+                             : QStringLiteral("☆ ") + tr("Add to Fa&vorites"));
+    };
+    showFavorite();
+    connect(favorite, &QPushButton::clicked, this,
+            [this](bool checked) { m_favorites->setFavorite(m_game.slug, checked); });
+    connect(m_favorites, &Favorites::changed, favorite, [this, showFavorite](const QString& slug) {
+        if (slug == m_game.slug)
+            showFavorite();
+    });
+    badges->addWidget(favorite);
 
     // Where to get the original game (the port row's base_game_store), highlighted: most games
     // need the user's own copy. It sits just above the Install button, where the user decides.

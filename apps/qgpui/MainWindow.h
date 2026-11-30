@@ -5,6 +5,7 @@
 #include <QPointer>
 
 class CoverCache;
+class Favorites;
 class GameDialog;
 class GameListModel;
 class GameSortModel;
@@ -83,6 +84,7 @@ private:
     QComboBox* m_store;
     QComboBox* m_onHeadset;
     QCheckBox* m_selfContained;
+    QCheckBox* m_favoritesOnly;
     QComboBox* m_runsOn;
     QComboBox* m_vrStyle;
     QCheckBox* m_noPcNeeded;
@@ -96,10 +98,12 @@ private:
     QLabel* m_status;
     HeadsetConnection* m_headset;
     installer::ReleaseLookup* m_releases; // Shared with the game dialogs.
+    Favorites* m_favorites;               // Shared with the game dialogs.
     HeadsetDialog* m_headsetDialog = nullptr;
     QAction* m_headsetAction = nullptr;
     QAction* m_keepAwakeAction = nullptr;
     QAction* m_openGameAction = nullptr;
+    QAction* m_favoriteAction = nullptr;
     QHash<QString, QPointer<GameDialog>> m_gameDialogs;
     QToolButton* m_headsetStatus;
     QString m_catalogPath;

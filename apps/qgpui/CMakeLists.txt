@@ -25,6 +25,7 @@ qt_add_executable(qgpui WIN32 MACOSX_BUNDLE
     GuideView.h GuideView.cpp
     InputResolver.h InputResolver.cpp
     GameFlags.h GameFlags.cpp
+    Favorites.h Favorites.cpp
     SettingsDialog.h SettingsDialog.cpp
     SingleInstance.h SingleInstance.cpp
     UpdateNotifier.h UpdateNotifier.cpp

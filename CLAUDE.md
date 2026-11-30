@@ -77,8 +77,11 @@ copy `local/questports-payload.json` and run `task catalog`, or run `task payloa
   headset, installed by QGPUI, installed outside QGPUI, i.e. with no entry in the headset's install
   records, not on it, or with an update, or ready to install: the recipe has inputs and
   `InputResolver` finds them all on this PC, `GameFlag::FilesReady`, computed by `findLibraries` when
-  the catalog loads, after Settings and when a game dialog closes) and Self-contained only (an automatic recipe, no manual
-  APK, and every required input and each input group free). A second row holds the site's own
+  the catalog loads, after Settings and when a game dialog closes), Self-contained only (an automatic recipe, no manual
+  APK, and every required input and each input group free) and Favorites only (`GameFlag::Favorite`).
+  `Favorites` keeps the user's favorite games, to install later, by slug in `QSettings`; Game >
+  Favorite (Ctrl+D, also the context menu) and the game dialog's star button mark them, and a
+  favorite gets a Favorite tag on its cover (decision 0031). A second row holds the site's own
   filters: Runs on (`resolved.headsets`), VR style (`resolved.vrStyle`), No PC needed
   (`resolved.noPcInstall`), Type, Developer and Status (from the port row).
   `GameFlags` computes the flags; `MainWindow::findHeadsetGames` reads the headset when it changes

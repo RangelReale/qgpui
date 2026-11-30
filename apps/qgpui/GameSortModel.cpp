@@ -60,6 +60,8 @@ bool GameSortModel::accepts(const questports::Game& game, GameFlags flags) const
         return false;
     if (m_filter.selfContainedOnly && !(flags & GameFlag::SelfContained))
         return false;
+    if (m_filter.favoritesOnly && !(flags & GameFlag::Favorite))
+        return false;
     if (!m_filter.runsOn.isEmpty() && !game.headsets.contains(m_filter.runsOn))
         return false;
     if (!m_filter.vrStyle.isEmpty() && game.vrStyle != m_filter.vrStyle)

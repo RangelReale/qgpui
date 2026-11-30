@@ -30,6 +30,7 @@ enum class GameFlag {
     SoldOnEpic = 0x200,     // A pc-install input lists Epic in its stores.
     InEpicLibrary = 0x400,  // The input was found in an Epic Games Launcher install on this PC.
     FilesReady = 0x800,     // The recipe needs files from the user, and this PC has them all.
+    Favorite = 0x1000,      // The user marked the game as a favorite, to install (Favorites).
 };
 Q_DECLARE_FLAGS(GameFlags, GameFlag)
 Q_DECLARE_OPERATORS_FOR_FLAGS(GameFlags)

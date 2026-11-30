@@ -7,6 +7,7 @@
 #include <QAbstractListModel>
 #include <QHash>
 #include <QList>
+#include <QSet>
 #include <QUrl>
 
 class CoverCache;
@@ -35,6 +36,8 @@ public:
     void setHeadset(const QHash<QString, GameFlags>& onHeadset);
     // Marks a game on the current headset as having an update. setHeadset() clears the marks.
     void setUpdateAvailable(const QString& slug);
+    // Sets the user's favorites, by slug.
+    void setFavorites(const QSet<QString>& favorites);
 
     int rowCount(const QModelIndex& parent = {}) const override;
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
@@ -49,5 +52,6 @@ private:
     QList<GameFlags> m_selling; // By row: the flags from the recipe alone.
     QHash<QString, GameFlags> m_holding;
     QHash<QString, GameFlags> m_onHeadset;
+    QSet<QString> m_favorites;
     QMultiHash<QUrl, int> m_rowsByCover;
 };

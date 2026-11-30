@@ -17,6 +17,7 @@ struct GameFilter
     GameFlags store;       // One of the store flags; empty for any.
     Headset headset = Headset::Any;
     bool selfContainedOnly = false;
+    bool favoritesOnly = false;
     // The site's filters.
     QString runsOn;        // A headset label the game must list, such as "Quest 3"; empty for any.
     QString vrStyle;       // A VR style id; empty for any.
