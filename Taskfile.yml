@@ -18,6 +18,14 @@ tasks:
       - task --list
     silent: true
 
+  setup:
+    desc: Install Qt into QT_ROOT (or .qt/) with aqtinstall, unless it is already there
+    cmds:
+      - cmd: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1
+        platforms: [windows]
+      - cmd: sh scripts/setup.sh
+        platforms: [darwin, linux]
+
   configure:
     desc: Configure the CMake build tree
     cmds:

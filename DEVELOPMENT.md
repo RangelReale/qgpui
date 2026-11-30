@@ -25,7 +25,12 @@ describes the app for its users.
 
 Requirements: CMake 3.25, Qt 6.8 (Core, Network, Sql, Widgets, Test), a C++20 compiler. Set
 `QT_ROOT` to the folder that holds Qt in aqtinstall's layout (for example `QT_ROOT=C:\Qt` with Qt
-in `C:\Qt\6.8.3\msvc2022_64`).
+in `C:\Qt\6.8.3\msvc2022_64`); without it, CMake looks in `.qt/` in the repository.
+
+`scripts/setup.ps1` (Windows) and `scripts/setup.sh` (macOS) install that Qt with
+[aqtinstall](https://github.com/miurahr/aqtinstall), through [uv](https://docs.astral.sh/uv/)'s
+`uvx`, into `QT_ROOT` or `.qt/`, and do nothing when it is already there; `task setup` runs the
+one for the current OS. The Qt version is pinned in both scripts and in `CMakePresets.json`.
 
 ```bash
 cmake --preset windows
