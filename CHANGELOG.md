@@ -4,6 +4,15 @@ All notable changes to QGPUI are documented in this file. The format is based on
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+### Added
+
+- The Installed filter has a Ready to install choice. It shows the games that need your files, such
+  as a PC game, when QGPUI finds all of them in your Steam, GOG or Epic library or your files folder.
+  Games that need no files from you are left out.
+- Install recipes for the 18 games QuestPorts added since the last release, among them Gran Turismo 4 VR, Jak and Daxter VR, Silent Hill 3 VR, Bully VR, Forza Horizon VR, Ridge Racer V VR, 0 A.D. VR, Warzone 2100 VR, Wario Land 4 VR, WarioWare: Twisted! VR, VTMB re:source and BioShock Infinite Quest. Every game in the catalog now has install steps in QGPUI; a few that you build or set up on the PC still point to the port's own installer.
+
 ## [1.4.0] - 2026-11-18
 
 ### Changed
@@ -60,7 +69,8 @@ All notable changes to QGPUI are documented in this file. The format is based on
 - The first release: browse the QuestPorts games as covers, sort and filter them, find the files each port needs in Steam, GOG and the files folder, and install and update games on a Meta Quest over USB or Wi-Fi.
 - A Windows installer and a signed and notarized macOS disk image, each with a catalog.
 
-[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/RangelReale/qgpui/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/RangelReale/qgpui/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/RangelReale/qgpui/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/RangelReale/qgpui/compare/v1.1.0...v1.2.0
