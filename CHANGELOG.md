@@ -4,6 +4,18 @@ All notable changes to QGPUI are documented in this file. The format is based on
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-30
+
+### Added
+
+- QGPUI tells you when a new version is out. It checks once a day and offers to download the new
+  installer or disk image, or to skip that version. File > Check for Updates (QGPUI > Check for
+  Updates on a Mac) checks right away, and File > Settings turns the daily check off.
+
+### Changed
+
+- QGPUI now uses Qt 6.10. On a Mac it needs macOS 13 or later; macOS 12 is no longer supported.
+
 ## [1.5.0] - 2026-11-30
 
 ### Added
@@ -69,7 +81,8 @@ All notable changes to QGPUI are documented in this file. The format is based on
 - The first release: browse the QuestPorts games as covers, sort and filter them, find the files each port needs in Steam, GOG and the files folder, and install and update games on a Meta Quest over USB or Wi-Fi.
 - A Windows installer and a signed and notarized macOS disk image, each with a catalog.
 
-[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/RangelReale/qgpui/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/RangelReale/qgpui/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/RangelReale/qgpui/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/RangelReale/qgpui/compare/v1.2.0...v1.3.0
