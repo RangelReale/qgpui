@@ -33,13 +33,17 @@ void GameSortModel::setFilter(const GameFilter& filter)
 {
     if (filter == m_filter)
         return;
+    beginFilterChange();
     m_filter = filter;
-    refilter();
+    endFilterChange(QSortFilterProxyModel::Direction::Rows);
+    sort(0);
 }
 
 void GameSortModel::refilter()
 {
-    invalidateFilter();
+    // The source's flags have changed already, so there is nothing to do between the two calls.
+    beginFilterChange();
+    endFilterChange(QSortFilterProxyModel::Direction::Rows);
     sort(0);
 }
 

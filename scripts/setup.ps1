@@ -4,7 +4,7 @@
 # all three together.
 $ErrorActionPreference = 'Stop'
 
-$QtVersion = '6.8.3'
+$QtVersion = '6.10.3'
 $QtArch = 'win64_msvc2022_64'
 $QtSubdir = 'msvc2022_64'
 

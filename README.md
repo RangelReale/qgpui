@@ -37,7 +37,7 @@ time.
 
 ## What you need
 
-- A Windows PC, or a Mac with macOS 12 or later. On a Mac, QGPUI finds GOG games only through
+- A Windows PC, or a Mac with macOS 13 or later. On a Mac, QGPUI finds GOG games only through
   GOG Galaxy. Many ports need files from the Windows version of a game, which Steam and GOG do not
   install on a Mac; copy those files into your files folder.
 - A Meta Quest headset with developer mode turned on. Meta's

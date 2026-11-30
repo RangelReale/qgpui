@@ -25,7 +25,7 @@ runs:
     - name: Install Qt
       uses: jurplel/install-qt-action@v4
       with:
-        version: '6.8.3'
+        version: '6.10.3'
         host: mac
         target: desktop
         arch: clang_64
@@ -37,7 +37,7 @@ runs:
       run: |
         # install-qt-action puts Qt in <dir>/Qt/<version>/macos; the presets add the version and arch.
         echo "QT_ROOT=$RUNNER_TEMP/Qt" >> "$GITHUB_ENV"
-        echo "QGPUI_MACDEPLOYQT=$RUNNER_TEMP/Qt/6.8.3/macos/bin/macdeployqt" >> "$GITHUB_ENV"
+        echo "QGPUI_MACDEPLOYQT=$RUNNER_TEMP/Qt/6.10.3/macos/bin/macdeployqt" >> "$GITHUB_ENV"
         curl --fail --silent --show-error --location --retry 3 \
           --output "$RUNNER_TEMP/platform-tools.zip" \
           https://dl.google.com/android/repository/platform-tools-latest-darwin.zip

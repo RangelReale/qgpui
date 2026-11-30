@@ -5,7 +5,7 @@
 # three together. On Windows, run setup.ps1 instead.
 set -eu
 
-QT_VERSION=6.8.3
+QT_VERSION=6.10.3
 
 case "$(uname -s)" in
     Darwin) host=mac arch=clang_64 subdir=macos ;;
