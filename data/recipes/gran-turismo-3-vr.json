@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "org.gt3revisited.gt3r",
-    "version": "v0.6.4",
+    "version": "v0.9.6",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [

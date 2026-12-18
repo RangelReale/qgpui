@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.sh1vr.quest",
-    "version": "v0.1",
+    "version": "v0.4",
     "targetPath": "/sdcard/SilentHillVR/gamedata/"
   },
   "requirements": {

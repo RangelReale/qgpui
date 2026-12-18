@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.vrlightgunhub.silentscope",
-    "version": "v0.0.68",
+    "version": "v0.0.71",
     "targetPath": "/sdcard/Download/"
   },
   "requirements": {

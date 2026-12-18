@@ -4,7 +4,7 @@
   "version": 1,
   "slug": "re-code-veronica-x-vr",
   "support": "automatic",
-  "checkedAgainst": { "packageName": "org.recvx.vr", "version": "v1.5.1", "targetPath": "/sdcard/Download/" },
+  "checkedAgainst": { "packageName": "org.recvx.vr", "version": "v1.5.2", "targetPath": "/sdcard/Download/" },
   "apks": [
     {
       "source": "github",

@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "io.github.wakerquest",
-    "version": "v1.4",
+    "version": "v2.61",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [

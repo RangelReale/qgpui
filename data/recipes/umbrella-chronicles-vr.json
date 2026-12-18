@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "org.uc.umbrellachronicles.vr",
-    "version": "v0.1.5",
+    "version": "v0.1.6",
     "targetPath": "/sdcard/UmbrellaChronicles/"
   },
   "apks": [

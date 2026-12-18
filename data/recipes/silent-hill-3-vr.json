@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "dev.sh3quest.vr",
-    "version": "v0.1.11"
+    "version": "v0.1.18"
   },
   "requirements": { "freeSpaceMB": 6000 },
   "apks": [

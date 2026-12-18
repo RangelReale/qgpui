@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "io.port0r.virtuacop",
-    "version": "vcop-v0.2.4",
+    "version": "vcop-v0.2.5",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [

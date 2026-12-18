@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.bilko.fs2vr",
-    "version": "v0.1.7-beta",
+    "version": "v0.1.8-beta",
     "targetPath": "/sdcard/FS2/"
   },
   "requirements": {

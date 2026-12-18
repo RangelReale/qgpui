@@ -4,7 +4,7 @@
   "version": 1,
   "slug": "sega-rally-vr",
   "support": "automatic",
-  "checkedAgainst": { "packageName": "io.port0r.segarally", "version": "v0.2.8", "targetPath": "/sdcard/Download/" },
+  "checkedAgainst": { "packageName": "io.port0r.segarally", "version": "v0.2.14", "targetPath": "/sdcard/Download/" },
   "apks": [
     {
       "source": "github",

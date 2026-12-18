@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.joeyaw.tpvr",
-    "version": "v2.4.0"
+    "version": "v2.5.0"
   },
   "apks": [
     {

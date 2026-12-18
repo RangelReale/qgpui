@@ -6,7 +6,7 @@
   "support": "guided",
   "checkedAgainst": {
     "packageName": "com.galaxy.quest",
-    "version": "v0.1.9",
+    "version": "v0.1.12",
     "targetPath": "/sdcard/Android/data/com.galaxy.quest/files/game/"
   },
   "requirements": {

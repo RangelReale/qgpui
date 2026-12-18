@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.fulldivegames.majorasmaskvr",
-    "version": "v0.36",
+    "version": "v0.37",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [
