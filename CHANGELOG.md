@@ -4,6 +4,17 @@ All notable changes to QGPUI are documented in this file. The format is based on
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
+### Added
+
+- Install recipes for the 10 games QuestPorts added since the last release: 18 Wheeler VR, Black VR, Borderlands 2 VR Standalone, M64Plus Quest, Mareshine Quest (Super Mario Sunshine VR), Mario Kart Arcade GP VR, REDRIVER: VR Enhanced, SplatQuest, Surgeon Simulator VR and TimeSplitters: Future Perfect VR. Mario Kart Arcade GP VR and SplatQuest are built on your PC, so QGPUI points to their own build tools.
+
+### Changed
+
+- Gran Turismo 4 VR now installs GT4 Revisited, the port QuestPorts lists today. It takes a US, PAL, Japanese or Asian disc as .iso or .chd. The game dialog still links to the earlier GT4 Online VR and Spec II builds.
+- Fate of the Galaxy VR no longer asks for the game data from your PC: the app downloads it by itself on the first start.
+
 ## [1.7.0] - 2026-11-30
 
 ### Added
@@ -89,7 +100,8 @@ All notable changes to QGPUI are documented in this file. The format is based on
 - The first release: browse the QuestPorts games as covers, sort and filter them, find the files each port needs in Steam, GOG and the files folder, and install and update games on a Meta Quest over USB or Wi-Fi.
 - A Windows installer and a signed and notarized macOS disk image, each with a catalog.
 
-[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/RangelReale/qgpui/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/RangelReale/qgpui/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/RangelReale/qgpui/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/RangelReale/qgpui/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/RangelReale/qgpui/compare/v1.4.0...v1.5.0
