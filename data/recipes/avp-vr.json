@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.bassquake.quest.avpvr",
-    "version": "v1.4",
+    "version": "v1.5",
     "targetPath": "/sdcard/Android/data/com.bassquake.quest.avpvr/files/"
   },
   "apks": [

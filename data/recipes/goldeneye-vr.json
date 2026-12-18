@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.gevr.port",
-    "version": "v0.5.15",
+    "version": "v0.6.3",
     "targetPath": "/sdcard/Android/data/com.gevr.port/files/data/"
   },
   "apks": [

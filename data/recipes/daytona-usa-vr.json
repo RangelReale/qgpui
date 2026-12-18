@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "io.port0r.daytona",
-    "version": "daytona-v0.2.1",
+    "version": "daytona-v0.2.5",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [

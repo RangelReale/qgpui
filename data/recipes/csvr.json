@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.lvonasek.csvr",
-    "version": "v1.0.5",
+    "version": "v1.0.8",
     "targetPath": "/sdcard/xash/"
   },
   "apks": [

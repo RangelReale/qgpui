@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "org.oot.vr",
-    "version": "v0.9.8-beta"
+    "version": "v0.9.9-beta"
   },
   "apks": [{ "source": "github", "repo": "gibranfelix/oot-vr", "asset": "^oot-vr-v.*\\.apk$" }],
   "inputs": [

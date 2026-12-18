@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.bilko.urtquest",
-    "version": "v1.0.1"
+    "version": "v1.0.2"
   },
   "requirements": { "freeSpaceMB": 3000 },
   "apks": [

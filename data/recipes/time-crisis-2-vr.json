@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "org.timecrisis2.arcadevr",
-    "version": "v0.3.3"
+    "version": "v0.4.1"
   },
   "apks": [
     {

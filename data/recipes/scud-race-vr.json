@@ -6,7 +6,7 @@
   "support": "automatic",
   "checkedAgainst": {
     "packageName": "io.port0r.scudrace",
-    "version": "scud-v0.2.3",
+    "version": "scud-v0.2.7",
     "targetPath": "/sdcard/Download/"
   },
   "apks": [

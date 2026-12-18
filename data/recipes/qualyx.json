@@ -4,7 +4,7 @@
   "version": 1,
   "slug": "qualyx",
   "support": "automatic",
-  "checkedAgainst": { "packageName": "org.hlvr.quest", "version": "v1.0.85", "targetPath": "/sdcard/Qualyx/game/" },
+  "checkedAgainst": { "packageName": "org.hlvr.quest", "version": "v1.0.87", "targetPath": "/sdcard/Qualyx/game/" },
   "apks": [{ "source": "github", "repo": "tinsarfal/Qualyx", "asset": "^Qualyx-.*\\.apk$" }],
   "inputs": [
     {

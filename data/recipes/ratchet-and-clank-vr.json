@@ -4,7 +4,7 @@
   "version": 1,
   "slug": "ratchet-and-clank-vr",
   "support": "automatic",
-  "checkedAgainst": { "packageName": "dev.ratchetquest.vr", "version": "v0.1.18" },
+  "checkedAgainst": { "packageName": "dev.ratchetquest.vr", "version": "v0.1.26" },
   "requirements": { "freeSpaceMB": 6000 },
   "apks": [
     {

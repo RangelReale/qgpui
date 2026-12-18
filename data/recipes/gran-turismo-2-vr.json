@@ -6,7 +6,7 @@
   "support": "guided",
   "checkedAgainst": {
     "packageName": "io.github.gt2pc.quest",
-    "version": "v0.8.1",
+    "version": "v1.2.0",
     "targetPath": "/sdcard/Android/data/io.github.gt2pc.quest/files/"
   },
   "apks": [
@@ -37,5 +37,5 @@
       "help": "Run INSTALL-QUEST.bat from GT2-VR-<version>.zip. It extracts your disc images, installs the game and copies the data to the headset. QGPUI needs it for the disc images too."
     }
   ],
-  "notes": "INSTALL-QUEST.bat extracts the BIN/CUE discs into Android/data/io.github.gt2pc.quest/files; the extraction is not documented, so QGPUI cannot do it. Uncertain: the guide (v0.8.1) has the APK only inside the release zip under native/; v0.9.2 publishes GT2-VR-0.9.2.apk on its own, which this recipe uses. v0.9.0 and v0.9.1 had only the zip; if a later release drops the separate APK, switch to the zip with inZip. The release also has many non-Quest builds."
+  "notes": "INSTALL-QUEST.bat extracts the BIN/CUE discs into Android/data/io.github.gt2pc.quest/files; the extraction is not documented, so QGPUI cannot do it. Uncertain: the guide (v0.8.1) has the APK only inside the release zip under native/; v0.9.2 publishes GT2-VR-0.9.2.apk on its own, which this recipe uses. v0.9.0 and v0.9.1 had only the zip; v1.2.0 (2026-12-18) again publishes GT2-VR-1.2.0.apk on its own; if a later release drops the separate APK, switch to the zip with inZip. The release also has many non-Quest builds."
 }
