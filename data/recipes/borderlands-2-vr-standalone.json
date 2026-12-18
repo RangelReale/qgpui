@@ -1,0 +1,58 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "borderlands-2-vr-standalone",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.bl2vrport.borderlands2vr",
+    "version": "v0.5",
+    "targetPath": "/sdcard/Borderlands2VR/"
+  },
+  "requirements": {
+    "freeSpaceMB": 11500
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "Charliebear31/borderlands2-vr-standalone",
+      "asset": "^Borderlands2VR-Standalone-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "game",
+      "kind": "pc-install",
+      "label": "Borderlands 2 VR (Steam)",
+      "help": "Your Steam install of Borderlands 2 VR, the folder steamapps/common/Borderlands 2 VR. The regular Borderlands 2 does not work.",
+      "stores": [
+        { "store": "steam", "appId": "991260", "installDir": "Borderlands 2 VR" }
+      ],
+      "detect": ["Binaries", "Engine", "WillowGame"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The game reads its files from /sdcard/Borderlands2VR. The guide has the user allow file access on the first start."
+    },
+    {
+      "do": "push",
+      "input": "game",
+      "map": [
+        { "from": "Binaries/**", "to": "/sdcard/Borderlands2VR/Binaries/" },
+        { "from": "Engine/**", "to": "/sdcard/Borderlands2VR/Engine/" },
+        { "from": "Gearbox/**", "to": "/sdcard/Borderlands2VR/Gearbox/" },
+        { "from": "WillowGame/**", "to": "/sdcard/Borderlands2VR/WillowGame/" },
+        { "from": "DLC/**", "to": "/sdcard/Borderlands2VR/DLC/" }
+      ]
+    },
+    {
+      "do": "tell",
+      "text": "Open Borderlands 2 VR from Library > Unknown Sources. If it asks for file access, allow it. When the launcher says the game was found, press Launch Game. The first launch takes longer; later ones reach the title menu in about 80 seconds. If the eyes look swapped or the game lags, press Reset to default settings in VR Settings."
+    }
+  ],
+  "notes": "The game's Windows executable is statically recompiled to ARM64; the APK holds no game files. The guide's other route, Download from Steam inside the launcher (Steam sign-in on the headset, about 10.8 GB over Wi-Fi), needs no PC files; QGPUI models the copy from the PC. detect names the guide's folders, not files, because the executable's path was not checked. The guide does not say DLC is always present; if it is missing, that push matches nothing and the runner only logs it. freeSpaceMB is the guide's 10.8 GB plus room for saves and logs. Quest 2 and 3."
+}

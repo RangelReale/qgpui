@@ -1,0 +1,46 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "surgeon-simulator-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.lauti8483.surgeonquest3",
+    "version": "Surgeonsimulator1.3"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "lauti8483/SURGEON-SIMULATOR-QUEST-3-STANDALONE",
+      "asset": "^Surgeon-Simulator-.*-Quest3-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "game",
+      "kind": "pc-install",
+      "label": "Surgeon Simulator: Experience Reality (Steam)",
+      "help": "Your PC install of Surgeon Simulator: Experience Reality: the folder that holds SSER.exe and SSER_Data.",
+      "stores": [
+        { "store": "steam", "appId": "518920", "installDir": "Surgeon Simulator Experience Reality" }
+      ],
+      "detect": ["SSER.exe", "SSER_Data"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "push",
+      "input": "game",
+      "map": [
+        { "from": "SSER.exe", "to": "/sdcard/SurgeonSimulator/SSER.exe" },
+        { "from": "SSER_Data/**", "to": "/sdcard/SurgeonSimulator/SSER_Data/" }
+      ]
+    },
+    {
+      "do": "tell",
+      "text": "Open Surgeon Simulator from Library > Unknown Sources and pick a language. When it asks for the game folder, select SurgeonSimulator, the folder with SSER.exe and SSER_Data. Wait while it checks the 138 required files, then press Launch. If it asks for access to files, allow it."
+    }
+  ],
+  "notes": "The payload gives no targetPath: the launcher lets the user select any folder with SSER.exe and SSER_Data, so the recipe picks /sdcard/SurgeonSimulator/. How the launcher selects the folder (system picker or all files access) is not documented, so there is no grant. The push copies only SSER.exe and SSER_Data, the two things the guide names; if the launcher's 138-file check wants other files from the install folder (UnityPlayer.dll, for example), add them. The Steam folder name is a guess; QGPUI matches the app ID first. Release tags are Surgeonsimulator<version>; 1.2 also carries a source zip, which the pattern avoids. Quest 3, 3S and 2."
+}

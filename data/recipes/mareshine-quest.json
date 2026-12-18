@@ -1,0 +1,40 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "mareshine-quest",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "io.github.them3dium.mareshine.quest",
+    "version": "v2.5.1-quest",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "Trastorillo/mareshinequest",
+      "tag": "-quest$",
+      "asset": "^mareshine-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "Super Mario Sunshine disc image (USA, revision 0)",
+      "help": "An .iso of your own Super Mario Sunshine GameCube disc, North American GMSE01 revision 0. Other languages also need your own European disc (GMSP01).",
+      "extensions": [".iso"],
+      "disc": { "platform": "gamecube", "gameId": "GMSE01", "revision": 0 },
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "disc", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open Mareshine from Library > Unknown Sources, go to Settings > Game > Disc image and pick your image in Download, then press Play. L3 opens the settings panel, where you switch between Window, Diorama and Immersive."
+    }
+  ],
+  "notes": "A native port from the Super Mario Sunshine decompilation. The app reads the disc through a picker, so no storage grant. The guide also allows iso/ inside the app's data folder, which the app checks first and would skip the picker, but it does not name the path; the recipe uses Download. The European disc for other languages is left out: the guide does not say where it goes. Tag pattern keeps to the -quest releases. Quest 3 only."
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "black-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.bassquake.black.vr",
+    "version": "v1.3.1",
+    "targetPath": "/sdcard/Android/data/com.bassquake.black.vr/files/assets/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "Bassquake/Black-VR",
+      "asset": "^black-vr-.*-quest.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "iso",
+      "kind": "file",
+      "label": "Black Xbox disc image",
+      "required": false,
+      "group": "game",
+      "help": "An .iso of your own original Xbox Black disc, USA or Europe. Give this or the extracted game.",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    },
+    {
+      "id": "extracted",
+      "kind": "pc-install",
+      "label": "Black Xbox game, extracted",
+      "required": false,
+      "group": "game",
+      "help": "The extracted files of your own original Xbox Black disc, USA or Europe: the folder that holds default.xbe and its data folders. Give this or the disc image.",
+      "detect": ["default.xbe"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The guide has the user allow all files access on the first start."
+    },
+    { "do": "push", "input": "iso", "map": [{ "to": "/sdcard/Android/data/com.bassquake.black.vr/files/assets/" }] },
+    { "do": "push", "input": "extracted", "map": [{ "to": "/sdcard/Android/data/com.bassquake.black.vr/files/assets/" }] },
+    {
+      "do": "tell",
+      "text": "Open Black VR from Library > Unknown Sources. If it asks for all files access, allow it. It finds the game and starts. To switch weapons, hold the right grip and push the thumbstick up or down. Uninstalling Black VR deletes your saves and the game copy, so back up Android/data/com.bassquake.black.vr/files first."
+    }
+  ],
+  "notes": "Built on RanggaCasper's Android port of Black (XboxXBE-Recomp). The guide has the user start the app once so it creates files/assets; QGPUI creates the folder itself (decision 0003), so there is no launch step. Builds from before 6 December 2026 were signed with a temporary key: a newer release will not install over them, which the runner explains. Releases up to v1.2 name the asset black-vr-<v>-quest.apk, from v1.3 black-vr-<v>-quest-arm64-v8a-release.apk; the pattern takes both. No free-space figure: the guide gives none. Quest 2, 3 and 3S."
+}
