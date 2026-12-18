@@ -3,13 +3,12 @@
   "format": "qgpui-install-recipe",
   "version": 1,
   "slug": "fotg-vr",
-  "support": "guided",
+  "support": "automatic",
   "checkedAgainst": {
     "packageName": "com.bilko.fotgvr",
-    "version": "v0.3.7-beta",
-    "targetPath": "/sdcard/FotG/FotG_R/"
+    "version": "v0.3.8-beta"
   },
-  "requirements": { "freeSpaceMB": 9000 },
+  "requirements": { "freeSpaceMB": 5000 },
   "apks": [
     {
       "source": "github",
@@ -18,37 +17,18 @@
       "asset": "^FotG-VR-.*\\.apk$"
     }
   ],
-  "inputs": [
-    {
-      "id": "fotg",
-      "kind": "pc-install",
-      "free": true,
-      "label": "Fate of the Galaxy (Knossos.NET install)",
-      "help": "The free Fate of the Galaxy mod, installed on the PC with Knossos.NET. Pick its FotG_R-<version> folder. FreeSpace 2 is not needed.",
-      "preparedWith": {
-        "tool": "Knossos.NET",
-        "url": "https://knossosnet.github.io/Knossos-Release-Page/",
-        "help": "Install Fate of the Galaxy with Knossos.NET. It downloads the free data (2.6 GB) into a FotG_R-<version> folder."
-      },
-      "detect": ["data/tables", "data/models", "data/maps"]
-    }
-  ],
+  "inputs": [],
   "steps": [
     { "do": "install-apk", "grantAll": true },
     {
       "do": "grant",
       "appop": "MANAGE_EXTERNAL_STORAGE",
-      "why": "The game reads its data from /sdcard/FotG. The guide has the user allow access to all files on the first start."
-    },
-    {
-      "do": "push",
-      "input": "fotg",
-      "map": [{ "from": "data/**", "to": "/sdcard/FotG/FotG_R/data/" }]
+      "why": "The game keeps its data in /sdcard/FotG. The guide has the user allow access to all files on the first start."
     },
     {
       "do": "tell",
-      "text": "Open Fate of the Galaxy VR from Library > Unknown Sources. If it asks for access to all files, allow it."
+      "text": "Open Fate of the Galaxy VR from Library > Unknown Sources. If it asks for access to all files, allow it. The One-Tap Installer then downloads the free Fate of the Galaxy data (2.6 GB) and starts the game: keep the headset on Wi-Fi until the menu appears. If it beeps and goes back to the home screen, restart the headset and open it again."
     }
   ],
-  "notes": "The guide installs with adb install -r -g, hence grantAll. The guide names folders, not files, inside data (tables, models, maps), so detect lists folders; replace them with real file names once known. The guide's other route, get_fotg_data.py --push from the FotG-VR repository, downloads from the Nebula server and pushes by itself; QGPUI does not model it. Releases are all pre-releases. About 9 GB is needed on the headset."
+  "notes": "Since 0.3.x the app's One-Tap Installer downloads the free Fate of the Galaxy data itself into /sdcard/FotG/FotG_R/, so the recipe no longer pushes the Knossos.NET install from the PC (the old fotg input) and is now automatic and self-contained. The payload dropped its targetPath and installType is direct_apk. The guide installs with adb install -r -g, hence grantAll. freeSpaceMB is the guide's 5 GB; it gives 4.6 GB on the headset in one place and about 9 GB in another. Releases are all pre-releases."
 }
