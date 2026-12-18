@@ -1,0 +1,51 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "timesplitters-future-perfect-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "org.tsfp.quest",
+    "version": "quest-v0.3.110",
+    "targetPath": "/sdcard/Android/data/org.tsfp.quest/files/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "Yurgil/timesplitters-future-perfect-quest3",
+      "tag": "^quest-v",
+      "asset": "^timesplitters-quest3-release\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "iso",
+      "kind": "file",
+      "label": "TimeSplitters: Future Perfect Xbox disc image (USA)",
+      "required": false,
+      "group": "game",
+      "help": "An .iso of your own US Xbox TimeSplitters: Future Perfect (title ID 45410066). The app extracts it on the headset, which needs about 4 GB more. Give this or the extracted game.",
+      "extensions": [".iso"],
+      "checkedByApp": true
+    },
+    {
+      "id": "extracted",
+      "kind": "pc-install",
+      "label": "TimeSplitters: Future Perfect Xbox game, extracted (USA)",
+      "required": false,
+      "group": "game",
+      "help": "The extracted files of your own US Xbox TimeSplitters: Future Perfect: the folder with default.xbe, pak and xmv directly inside. Give this or the disc image.",
+      "detect": ["default.xbe", "pak", "xmv"]
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "iso", "map": [{ "to": "/sdcard/Android/data/org.tsfp.quest/files/" }] },
+    { "do": "push", "input": "extracted", "map": [{ "to": "/sdcard/Android/data/org.tsfp.quest/files/game/" }] },
+    {
+      "do": "tell",
+      "text": "Open TimeSplitters Quest from Library > Unknown Sources. If you gave the disc image, press Import beside it and wait for it to finish. Then select Play TimeSplitters; for a first check, try Story > 2401 - Time to Split > Normal. Hold both stick clicks for two seconds to calibrate your hands. Uninstalling removes the saves and the game folder."
+    }
+  ],
+  "notes": "Alpha, statically recompiled from the US Xbox game (TheDoffman's PC recompilation). The guide has the user open the app once to set up its storage; QGPUI creates the folders itself (decision 0003). No free-space figure: the ISO route needs the ISO plus about 4 GB, the extracted route about 4 GB. Every release names its asset timesplitters-quest3-release.apk, next to SHA256SUMS and THIRD-PARTY-LICENSES.zip. Quest 3; a Quest 2 player reported a black screen after Play, and 3S is unverified."
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "18-wheeler-vr",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "com.flycast.emulator.wheeler18",
+    "version": "v0.2.0",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "url",
+      "url": "https://gitlab.com/api/v4/projects/89319766/packages/generic/18wheeler-vr/0.2.0/18wheeler-vr.apk"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "disc",
+      "kind": "file",
+      "label": "18 Wheeler: American Pro Trucker Dreamcast disc (USA)",
+      "help": "Your own dump of the USA Dreamcast disc (MK-51064), as a .chd, or as a .gdi with all its track files. Unpack a .zip or .7z first. Other regions are not supported.",
+      "extensions": [".chd", ".gdi", ".bin", ".raw"],
+      "multiple": true,
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "grant",
+      "appop": "MANAGE_EXTERNAL_STORAGE",
+      "why": "The setup screen searches Download for the disc, which an app can only read with All files access."
+    },
+    { "do": "push", "input": "disc", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open 18 Wheeler VR from Library > Unknown Sources. If it asks for All files access, allow it. The setup screen finds the disc in Download. Steer with the 3D wheel, use the triggers as pedals and pull the overhead cord for the air horn."
+    }
+  ],
+  "notes": "The project moved from GitHub to GitLab (f1nal.b0ss/18-wheeler-decomp) after the author's GitHub account was taken down. QGPUI has no GitLab source, and the release's asset link has no filepath, so /-/releases/permalink/latest/downloads/ cannot reach it: the url source pins v0.2.0 from the generic package registry and needs updating with each release. Flycast-based like hotd2-vr; the guide does not mention a storage permission, so the appop grant is a guess from hotd2-vr and is untested. GDI dumps can carry .raw tracks, so .raw is accepted next to .bin. Quest 2, 3 and 3S."
+}

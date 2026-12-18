@@ -1,0 +1,39 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "m64plus-quest",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "org.mupen64plusae.v3.quest",
+    "version": "v1.2-quest",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "maxnau89/mupen64plus-ae-quest",
+      "asset": "^M64PlusQuest-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "roms",
+      "kind": "file",
+      "label": "Nintendo 64 ROMs",
+      "help": "Your own N64 ROMs, as .z64, .n64 or .v64, or zipped. Pick one or more.",
+      "extensions": [".z64", ".n64", ".v64", ".zip"],
+      "multiple": true,
+      "keepArchived": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "roms", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open M64Plus Quest from Library > Unknown Sources, choose Add ROMs and pick the Download folder. Starting a game switches to VR with the game on a large screen. Hold the Menu button for the in-game menu: save states, screen adjustment, passthrough and exit."
+    }
+  ],
+  "notes": "An emulator, not one game: the ROMs input takes any number of files. keepArchived because the payload lists .zip as a ROM extension. Pre-releases (v1.2.1-test) are skipped. Developed and tested on Quest 3; the author expects other models to work."
+}

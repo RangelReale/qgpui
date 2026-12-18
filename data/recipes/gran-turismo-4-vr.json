@@ -5,46 +5,41 @@
   "slug": "gran-turismo-4-vr",
   "support": "automatic",
   "checkedAgainst": {
-    "packageName": "online.portroyale.gt4hd",
-    "version": "v0.3.2-beta"
+    "packageName": "org.gt4revisited.gt4r",
+    "version": "v0.2.1",
+    "targetPath": "/sdcard/Download/"
   },
-  "packageName": "online.portroyale.gt4hd",
   "apks": [
     {
       "source": "github",
-      "repo": "SgtBilko76/gt4-vr",
-      "asset": "^GT4-Online-VR-.*\\.apk$"
+      "repo": "matt-pulsipher/GT4-revisited",
+      "asset": "^gt4r-quest\\.apk$"
     }
   ],
   "inputs": [
     {
       "id": "iso",
       "kind": "file",
-      "label": "Gran Turismo 4 disc image (USA, v2.00)",
-      "help": "An .iso image of your own US Gran Turismo 4 disc, version 2.00. Other versions, and the Spec II ISO, do not work with this app.",
-      "extensions": [".iso"],
+      "label": "Gran Turismo 4 disc image",
+      "help": "An .iso or .chd made from your own Gran Turismo 4: US SCUS-97328 (v1.01 or v2.00), PAL SCES-51719, Japan SCPS-17001, the Korea, China and Asia releases, or Gran Turismo 4 Prologue.",
+      "extensions": [".iso", ".chd"],
       "checkedByApp": true
     }
   ],
   "steps": [
     { "do": "install-apk" },
-    {
-      "do": "grant",
-      "appop": "MANAGE_EXTERNAL_STORAGE",
-      "why": "The app reads the ISO from /sdcard/GT4HD and asks for access to all files on the first start."
-    },
-    { "do": "push", "input": "iso", "map": [{ "to": "/sdcard/GT4HD/" }] },
+    { "do": "push", "input": "iso", "map": [{ "to": "/sdcard/Download/" }] },
     {
       "do": "tell",
-      "text": "Open GT4 Online VR from Library > Unknown Sources. If it asks for access to all files, allow it; the game then starts by itself. In a race, press both sticks to switch to the VR view. Online races need Wi-Fi."
+      "text": "Open GT4 Revisited from Library > Unknown Sources, choose Choose a disc image and pick your image in Download. It is remembered for the next launches. This is an early Quest build: report problems on the project's GitHub."
     }
   ],
   "otherWays": [
     {
-      "label": "GT4 Spec II VR",
-      "url": "https://github.com/SgtBilko76/gt4-vr/releases/tag/v0.3.2-beta-specii",
-      "help": "A separate app for the Spec II 1.10 mod, which QGPUI does not install. Patch your own US Gran Turismo 4 Online Public Beta disc image with the Spec II 1.10 xDelta patch, install GT4-SpecII-VR-<version>.apk and copy the patched ISO to /sdcard/GT4SpecII/. It installs next to GT4 Online VR."
+      "label": "GT4 Online VR and GT4 Spec II VR",
+      "url": "https://github.com/SgtBilko76/gt4-vr/releases",
+      "help": "SgtBilko76's earlier Quest 3 builds, with head-tracked races, which QGPUI no longer installs. GT4 Online VR needs the US v2.00 ISO in /sdcard/GT4HD/; GT4 Spec II VR needs your Online Public Beta ISO patched with Spec II 1.10, in /sdcard/GT4SpecII/. They install next to GT4 Revisited."
     }
   ],
-  "notes": "The payload has no install entry for this game, so it has no packageName or targetPath; checkedAgainst.packageName holds the real package (from the release notes and the repository README: online.portroyale.gt4hd for Online, online.portroyale.gt4vr for Spec II) and build-catalog will report drift against the payload's missing value until QuestPorts adds one. The repository publishes each app in its own release (tags v<version>-online and v<version>-specii); the asset pattern picks only the Online APK, so the Spec II release is skipped. Only the Online app (the payload's first campaign, /sdcard/GT4HD/) is modelled; Spec II is in otherWays, with a link to a fixed tag that will go stale. Since 0.3.2 the app asks for all files access itself; granting the appop over adb is not tested. No free-space figure: a GT4 ISO is a dual-layer DVD of several GB."
+  "notes": "Rewritten on 2026-12-18: QuestPorts now lists GT4 Revisited (matt-pulsipher/GT4-revisited, an open-source reimplementation on the GT3 Revisited engine) instead of SgtBilko76's GT4 Online VR (online.portroyale.gt4hd), which it keeps only under Other builds. A headset that has the old app is no longer seen as having this game. The disc is picked in the app through a file picker, so no storage grant. Releases carry gt4r-android.apk with the same app identity, so a headset holds one or the other; the asset pattern takes only the Quest build. The rolling nightly pre-release is skipped. The author has not yet run the Quest APK on a headset. Quest 2, 3, 3S and Pro."
 }

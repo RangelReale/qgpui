@@ -1,0 +1,49 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "redriver-vr-enhanced",
+  "support": "automatic",
+  "checkedAgainst": {
+    "packageName": "io.github.opendriver2.quest",
+    "version": "v0.3.3",
+    "targetPath": "/sdcard/Download/"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "zobnin/redriver-vr-enhanced",
+      "asset": "^redriver-vr-enhanced-quest3-.*\\.apk$"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "driver2",
+      "kind": "file",
+      "label": "Driver 2 PlayStation discs (disc 1 and disc 2)",
+      "help": "Disc images of both discs of your own Driver 2, as .bin, .img or .iso. A raw Mode 2 .bin or .img keeps the movies and recorded dialogue; an .iso keeps gameplay and music. Extract any archives first.",
+      "extensions": [".bin", ".img", ".iso"],
+      "multiple": true,
+      "checkedByApp": true
+    },
+    {
+      "id": "driver1",
+      "kind": "file",
+      "label": "Driver PlayStation disc (USA), optional",
+      "required": false,
+      "help": "A disc image of your own Driver, USA version (SLUS_008.42), as .bin, .img or .iso, to add the first game.",
+      "extensions": [".bin", ".img", ".iso"],
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "driver2", "map": [{ "to": "/sdcard/Download/" }] },
+    { "do": "push", "input": "driver1", "map": [{ "to": "/sdcard/Download/" }] },
+    {
+      "do": "tell",
+      "text": "Open REDRIVER: VR ENHANCED from Library > Unknown Sources, choose Select Driver 2 discs, open Downloads and select both images. Once disc 1 is installed, Select Driver (USA) adds the first game; importing its cities takes a few minutes. Then choose Play."
+    }
+  ],
+  "notes": "A source port built on REDRIVER2. The app imports the discs through the system file picker, so no storage grant. The guide's fallback, Android/media/io.github.opendriver2.quest/Discs, needs the app to have run once and the button pressed again; the recipe uses Download. The app checks GitHub for updates itself. Releases also carry a .sha256 per APK, which the pattern avoids. Quest 3 only."
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "splatquest",
+  "support": "manual",
+  "checkedAgainst": {
+    "packageName": "com.cpstest.splatquest",
+    "version": "v0.1.2"
+  },
+  "apks": [
+    {
+      "source": "github",
+      "repo": "cpstest-tech/SplatQuest",
+      "asset": "^SplatQuest-Launcher\\.apk$"
+    }
+  ],
+  "inputs": [],
+  "steps": [
+    { "do": "install-apk" },
+    {
+      "do": "tell",
+      "text": "The game itself still has to be built from your own Splatoon dump, European version: base game v16 and update 288 (folders code, content and meta). Download SplatQuest Builder for your computer (Windows, Linux or macOS) from the port's release page and start it. Select both folders, choose the language and your player name, connect the headset by USB while it is awake, accept Allow USB debugging in the headset and press Install. It needs about 35 GB on the computer and 3 GB on the headset, and the first install takes a while."
+    },
+    {
+      "do": "tell",
+      "text": "When the Builder is done, open SplatQuest from Library > Unknown Sources. Hold the left menu button for settings."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "SplatQuest Builder",
+      "url": "https://github.com/cpstest-tech/SplatQuest/releases/latest",
+      "help": "Download SplatQuest-Builder-Windows-x64.zip, SplatQuest-Builder-x86_64.AppImage or SplatQuest-Builder-macOS.dmg. It checks your dump, recompiles it, backs up the saves on the headset and installs the launcher, the runtime and the game over USB. QGPUI only installs the launcher."
+    }
+  ],
+  "notes": "Splatoon is statically recompiled on the user's computer; the Builder installs everything over USB itself. QGPUI installs only SplatQuest-Launcher.apk from the release, so the game shows as on the headset; the runtime (splatquest-runtime-android-<v>.so/.zip) and the recompiled game are not modelled, because the Builder's output format is not documented and must not be shared. The v0.1.0 pre-release named the launcher SplatPC-Quest-Launcher.apk; the pattern skips it. Runtime updates arrive in the headset; the Builder is needed again only when the recompiler changes. The US and Japanese versions are not supported. Quest 3 and 3S."
+}

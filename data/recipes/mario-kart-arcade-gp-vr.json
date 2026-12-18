@@ -1,0 +1,46 @@
+{
+  "$schema": "../recipe.schema.json",
+  "format": "qgpui-install-recipe",
+  "version": 1,
+  "slug": "mario-kart-arcade-gp-vr",
+  "support": "manual",
+  "checkedAgainst": {
+    "packageName": "io.github.opengp.quest",
+    "version": "v1.4"
+  },
+  "apks": [
+    {
+      "source": "manual",
+      "page": "https://github.com/Trastorillo/QuestGP/releases/latest",
+      "asset": "^OpenGP-Quest-.*\\.apk$",
+      "help": "No APK is distributed: it holds the game recompiled from your own disc images, so you build it. Download OpenGP-Quest-<version>-compilador.zip, unzip it into a short path such as C:\\OpenGP-Quest, put your .iso or .gcm images in its ISO folder and double-click COMPILAR-APK.bat (Windows; it downloads about 2 GB of tools the first time and needs about 12 GB free). Then pick the OpenGP-Quest-<version>-<variant>.apk it writes to the salida folder."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "discs",
+      "kind": "file",
+      "label": "Mario Kart Arcade GP / GP 2 disc images (USA)",
+      "help": "The same .iso or .gcm images of your own Triforce discs, USA version, that you built the APK from: Mario Kart Arcade GP, GP 2, or both. Convert .rvz, .gcz or .ciso to ISO with Dolphin first.",
+      "extensions": [".iso", ".gcm"],
+      "multiple": true,
+      "checkedByApp": true
+    }
+  ],
+  "steps": [
+    { "do": "install-apk" },
+    { "do": "push", "input": "discs", "map": [{ "to": "/sdcard/Android/data/io.github.opengp.quest/files/ISO/" }] },
+    {
+      "do": "tell",
+      "text": "Open OpenGP Quest from Library > Unknown Sources. If the picture has problems, set zero_copy = 0 in xr.ini to go back to the older rendering path."
+    }
+  ],
+  "otherWays": [
+    {
+      "label": "OpenGP Quest build kit",
+      "url": "https://github.com/Trastorillo/QuestGP/releases/latest",
+      "help": "Download OpenGP-Quest-<version>-compilador.zip. COMPILAR-APK.bat builds the APK from your disc images and, with the headset connected by USB, offers to install it. It does not copy the images to the headset. Instructions are in Spanish (LEEME.txt)."
+    }
+  ],
+  "notes": "OpenGP is a static recompilation of the Triforce games, so every APK is built on the user's PC (Windows only). From the v1.5 kit: tools/build-apk/compilar-apk.ps1 accepts only uncompressed GameCube/Triforce images whose main.dol SHA-1 it knows (USA versions), writes salida/OpenGP-Quest-<VersionName>-<variant>.apk and installs it with adb install -r if asked; LEEME.txt says to open the app once and copy the image to Android/data/io.github.opengp.quest/files/ISO/ or Download. QGPUI creates the ISO folder itself (decision 0003). The payload has no targetPath. Each PC signs with its own key, so an APK built on another PC will not update an installed one. Quest 3; other models untested."
+}
